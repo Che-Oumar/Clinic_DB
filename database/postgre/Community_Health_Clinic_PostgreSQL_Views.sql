@@ -1,12 +1,8 @@
--- Community Health Clinic
--- Stage 3: PostgreSQL Views
+-- PostgreSQL Views
 
--- View 1: Patient Appointment View
--- Displays patient details, appointments and assigned staff.
-
+-- View 1: Patient Appointment View. Displays patient details, appointments and assigned staff.
 CREATE OR REPLACE VIEW patient_appointment_view AS
-SELECT
-    p.patient_id,
+SELECT p.patient_id,
     p.first_name,
     p.last_name,
     p.phone,
@@ -24,12 +20,9 @@ JOIN staff s
     ON a.staff_id = s.staff_id;
 
 
--- View 2: Completed Visit View
--- Displays completed visits with patient and attending staff details.
-
+-- View 2: Completed Visit View. Displays completed visits with patient and attending staff details.
 CREATE OR REPLACE VIEW completed_visit_view AS
-SELECT
-    v.visit_id,
+SELECT v.visit_id,
     v.visit_date,
     p.patient_id,
     p.first_name AS patient_first_name,
@@ -46,12 +39,9 @@ JOIN staff s
     ON a.staff_id = s.staff_id;
 
 
--- View 3: Prescription Details View
--- Displays prescriptions, patients, prescribing staff and medicines.
-
+-- View 3: Prescription Details View. Displays prescriptions, patients, prescribing staff and medicines.
 CREATE OR REPLACE VIEW prescription_details_view AS
-SELECT
-    pr.prescription_id,
+SELECT pr.prescription_id,
     pr.prescription_date,
     p.patient_id,
     p.first_name AS patient_first_name,
@@ -77,12 +67,9 @@ JOIN medicine m
     ON pi.medicine_id = m.medicine_id;
 
 
--- View 4: Payment Details View
--- Displays payment information alongside patient details.
-
+-- View 4: Payment Details View. Displays payment information alongside patient details.
 CREATE OR REPLACE VIEW payment_details_view AS
-SELECT
-    pay.payment_id,
+SELECT pay.payment_id,
     pay.payment_date,
     pay.amount,
     pay.payment_method,
@@ -100,12 +87,9 @@ JOIN patient p
     ON a.patient_id = p.patient_id;
 
 
--- View 5: Medicine Stock View
--- Displays medicine details and identifies medicines with low stock.
-
+-- View 5: Medicine Stock View. Displays medicine details and identifies medicines with low stock.
 CREATE OR REPLACE VIEW medicine_stock_view AS
-SELECT
-    medicine_id,
+SELECT medicine_id,
     medicine_name,
     category,
     unit_price,

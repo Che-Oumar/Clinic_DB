@@ -1,12 +1,7 @@
--- Community Health Clinic
--- Stage 3: PostgreSQL Functions
+-- PostgreSQL Functions
 
--- Function 1: Get Patient Appointment Count
--- Returns the total number of appointments for a patient.
-
-CREATE OR REPLACE FUNCTION get_patient_appointment_count(
-    p_patient_id INTEGER
-)
+-- Function 1: Get Patient Appointment Count, Returns the total number of appointments for a patient.
+CREATE OR REPLACE FUNCTION get_patient_appointment_count(p_patient_id INTEGER)
 RETURNS INTEGER
 LANGUAGE plpgsql
 AS $$
@@ -23,12 +18,8 @@ END;
 $$;
 
 
--- Function 2: Get Medicine Stock Status
--- Returns the current stock status of a medicine.
-
-CREATE OR REPLACE FUNCTION get_medicine_stock_status(
-    p_medicine_id INTEGER
-)
+-- Function 2: Get Medicine Stock Status, Returns the current stock status of a medicine.
+CREATE OR REPLACE FUNCTION get_medicine_stock_status(p_medicine_id INTEGER)
 RETURNS VARCHAR(30)
 LANGUAGE plpgsql
 AS $$
@@ -58,13 +49,8 @@ END;
 $$;
 
 
--- Function 3: Calculate Patient Total Payments
--- Returns the total amount paid by a patient.
--- Only payments with a Paid status are included.
-
-CREATE OR REPLACE FUNCTION calculate_patient_total_payments(
-    p_patient_id INTEGER
-)
+-- Function 3: Calculate Patient Total Payments, Returns the total amount paid by a patient. Only payments with a Paid status are included.
+CREATE OR REPLACE FUNCTION calculate_patient_total_payments(p_patient_id INTEGER)
 RETURNS NUMERIC(10,2)
 LANGUAGE plpgsql
 AS $$
