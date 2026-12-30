@@ -6,7 +6,7 @@ The lecturer approved the six-person project group. The project plan lists these
 - Joshua Langford - 500001773
 - Melissa Knight - 500000537
 - Che-Oumar Weston - 500001890
-- Jahiem Dazzel - student ID to add
+- Jahiem Dazzel - 500002050
 - Trevern Lamontigne - 500002227
 
 ## Responsibility matrix
