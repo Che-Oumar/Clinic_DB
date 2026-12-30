@@ -36,7 +36,7 @@ Each relation has an atomic row identifier and scalar fields (1NF). Attributes d
 
 Both implementations define primary/foreign keys, required fields, unique constraints, defaults, domain checks and appointment slot uniqueness. SQLite has four reusable report views and 18 documented query examples: six basic/intermediate, six join/aggregate and six advanced, including CTEs, `NOT EXISTS`, `RANK`, `LAG` and `ROW_NUMBER`.
 
-The PostgreSQL rebuild provides four functions, including `record_payment`, and two inventory triggers (before-insert stock validation and after-insert stock decrement). See `database/postgre/Community_Health_Clinic_PostgreSQL_Transaction.sql` for prescription dispensing and combined appointment/payment transactions. The SQLite transaction examples are in `database/transactions.sql`.
+The PostgreSQL rebuild provides four functions, including `record_payment`, and two inventory triggers (before-insert stock validation and after-insert stock decrement). See `database/PostgreSQL/transaction_demo.sql` for prescription dispensing and combined appointment/payment transactions. The SQLite transaction examples are in `database/SQLite/transactions.sql`.
 
 ## 5. Python integration
 
@@ -53,3 +53,5 @@ Local SQLite and PostgreSQL validation passed for the checks recorded in [testin
 ## 8. AI and source disclosure
 
 The supplied project PDFs and local SQLite files were used as project inputs. This completion work used OpenAI Codex to organize requirements, create supporting SQL/Python/documentation artifacts and inspect local schema/data. The SQL and app artifacts should be reviewed by all group members and verified against the live target before submission. SQLite, PostgreSQL, Supabase and psycopg documentation should be cited in the final academic submission if consulted by the team.
+
+

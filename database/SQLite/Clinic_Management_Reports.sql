@@ -1,8 +1,4 @@
 
--- ============================================================
--- REUSABLE REPORTING VIEWS (4)
--- ============================================================
-
 -- View 1: appointment schedule with patient and staff names
 CREATE VIEW IF NOT EXISTS vw_appointment_details AS
 SELECT a.appointment_id, a.appointment_date, a.appointment_time,
@@ -39,9 +35,7 @@ SELECT medicine_id, medicine_name, category, unit_price, stock_quantity,
             ELSE 'In stock' END AS stock_status
 FROM MEDICINE;
 
--- ============================================================
 -- 6 BASIC / INTERMEDIATE REPORT QUERIES
--- ============================================================
 
 -- Q1. Patient directory
 SELECT patient_id, first_name, last_name, date_of_birth, phone, email
@@ -80,9 +74,7 @@ FROM PAYMENT
 WHERE payment_status = 'Pending'
 ORDER BY payment_date, payment_id;
 
--- ============================================================
 -- 6 JOIN / AGGREGATE REPORT QUERIES
--- ============================================================
 
 -- Q7. Appointment volume and status by staff member
 SELECT s.staff_id, s.first_name || ' ' || s.last_name AS staff_name,

@@ -1,8 +1,8 @@
 COMMUNITY HEALTH CLINIC
 SQL QUERY EXECUTION LOG
 Execution date: 2026-12-30 12:03:26
-Database: C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\database\Community_Health_Clinic_Fictional_Database.db
-SQL file: C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\database\Clinic_Management_Reports.sql
+Database: C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\database\SQLite\clinic.db
+SQL file: C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\database\SQLite\Clinic_Management_Reports.sql
 __________________________________________________________________________________________
 
 __________________________________________________________________________________________
@@ -790,3 +790,4 @@ No rows returned.
 
 __________________________________________________________________________________________
 Execution finished: 2026-12-30 12:03:26
+

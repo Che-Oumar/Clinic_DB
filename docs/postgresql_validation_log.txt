@@ -33,17 +33,17 @@ CREATE FUNCTION
 
 ____________________ Apply consolidated project rebuild ____________________
 BEGIN
+psql:database/PostgreSQL/postgres_rebuild.sql:4: NOTICE:  table "payment" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:4: NOTICE:  table "prescription_item" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:4: NOTICE:  table "prescription" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:4: NOTICE:  table "visit_diagnosis" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:4: NOTICE:  table "diagnosis" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:4: NOTICE:  table "visit" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:4: NOTICE:  table "appointment" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:4: NOTICE:  table "medicine" does not exist, skipping
 DROP TABLE
-psql:database/postgres_rebuild.sql:4: NOTICE:  table "payment" does not exist, skipping
-psql:database/postgres_rebuild.sql:4: NOTICE:  table "prescription_item" does not exist, skipping
-psql:database/postgres_rebuild.sql:4: NOTICE:  table "prescription" does not exist, skipping
-psql:database/postgres_rebuild.sql:4: NOTICE:  table "visit_diagnosis" does not exist, skipping
-psql:database/postgres_rebuild.sql:4: NOTICE:  table "diagnosis" does not exist, skipping
-psql:database/postgres_rebuild.sql:4: NOTICE:  table "visit" does not exist, skipping
-psql:database/postgres_rebuild.sql:4: NOTICE:  table "appointment" does not exist, skipping
-psql:database/postgres_rebuild.sql:4: NOTICE:  table "medicine" does not exist, skipping
-psql:database/postgres_rebuild.sql:4: NOTICE:  table "staff" does not exist, skipping
-psql:database/postgres_rebuild.sql:4: NOTICE:  table "patient" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:4: NOTICE:  table "staff" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:4: NOTICE:  table "patient" does not exist, skipping
 CREATE TABLE
 CREATE TABLE
 CREATE TABLE
@@ -1277,10 +1277,10 @@ CREATE FUNCTION
 CREATE FUNCTION
 CREATE FUNCTION
 DROP TRIGGER
-psql:database/postgres_rebuild.sql:1441: NOTICE:  trigger "trg_check_prescription_stock" for relation "prescription_item" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1441: NOTICE:  trigger "trg_check_prescription_stock" for relation "prescription_item" does not exist, skipping
 CREATE TRIGGER
 DROP TRIGGER
-psql:database/postgres_rebuild.sql:1446: NOTICE:  trigger "trg_decrement_prescription_stock" for relation "prescription_item" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1446: NOTICE:  trigger "trg_decrement_prescription_stock" for relation "prescription_item" does not exist, skipping
 CREATE TRIGGER
 CREATE VIEW
 CREATE VIEW
@@ -1299,43 +1299,43 @@ ALTER TABLE
 GRANT
 GRANT
 DROP POLICY
-psql:database/postgres_rebuild.sql:1494: NOTICE:  policy "patient_self_read" for relation "patient" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1494: NOTICE:  policy "patient_self_read" for relation "patient" does not exist, skipping
 CREATE POLICY
 DROP POLICY
-psql:database/postgres_rebuild.sql:1497: NOTICE:  policy "clinic_staff_patient_access" for relation "patient" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1497: NOTICE:  policy "clinic_staff_patient_access" for relation "patient" does not exist, skipping
 CREATE POLICY
+DROP POLICY
+psql:database/PostgreSQL/postgres_rebuild.sql:1501: NOTICE:  policy "clinic_staff_staff_access" for relation "staff" does not exist, skipping
+CREATE POLICY
+DROP POLICY
+psql:database/PostgreSQL/postgres_rebuild.sql:1505: NOTICE:  policy "clinic_staff_appointment_access" for relation "appointment" does not exist, skipping
+CREATE POLICY
+DROP POLICY
+psql:database/PostgreSQL/postgres_rebuild.sql:1509: NOTICE:  policy "clinic_staff_visit_access" for relation "visit" does not exist, skipping
+CREATE POLICY
+DROP POLICY
+psql:database/PostgreSQL/postgres_rebuild.sql:1513: NOTICE:  policy "clinic_staff_diagnosis_access" for relation "diagnosis" does not exist, skipping
+CREATE POLICY
+psql:database/PostgreSQL/postgres_rebuild.sql:1517: NOTICE:  policy "clinic_staff_visit_diagnosis_access" for relation "visit_diagnosis" does not exist, skipping
 DROP POLICY
 CREATE POLICY
 DROP POLICY
-psql:database/postgres_rebuild.sql:1501: NOTICE:  policy "clinic_staff_staff_access" for relation "staff" does not exist, skipping
-psql:database/postgres_rebuild.sql:1505: NOTICE:  policy "clinic_staff_appointment_access" for relation "appointment" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1521: NOTICE:  policy "clinic_staff_medicine_access" for relation "medicine" does not exist, skipping
 CREATE POLICY
 DROP POLICY
+psql:database/PostgreSQL/postgres_rebuild.sql:1525: NOTICE:  policy "clinic_staff_prescription_access" for relation "prescription" does not exist, skipping
 CREATE POLICY
 DROP POLICY
-psql:database/postgres_rebuild.sql:1509: NOTICE:  policy "clinic_staff_visit_access" for relation "visit" does not exist, skipping
-psql:database/postgres_rebuild.sql:1513: NOTICE:  policy "clinic_staff_diagnosis_access" for relation "diagnosis" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1529: NOTICE:  policy "clinic_staff_prescription_item_access" for relation "prescription_item" does not exist, skipping
 CREATE POLICY
 DROP POLICY
-CREATE POLICY
-DROP POLICY
-CREATE POLICY
-psql:database/postgres_rebuild.sql:1517: NOTICE:  policy "clinic_staff_visit_diagnosis_access" for relation "visit_diagnosis" does not exist, skipping
-psql:database/postgres_rebuild.sql:1521: NOTICE:  policy "clinic_staff_medicine_access" for relation "medicine" does not exist, skipping
-DROP POLICY
-psql:database/postgres_rebuild.sql:1525: NOTICE:  policy "clinic_staff_prescription_access" for relation "prescription" does not exist, skipping
-CREATE POLICY
-DROP POLICY
-psql:database/postgres_rebuild.sql:1529: NOTICE:  policy "clinic_staff_prescription_item_access" for relation "prescription_item" does not exist, skipping
-CREATE POLICY
-DROP POLICY
-psql:database/postgres_rebuild.sql:1533: NOTICE:  policy "clinic_staff_payment_access" for relation "payment" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1533: NOTICE:  policy "clinic_staff_payment_access" for relation "payment" does not exist, skipping
 CREATE POLICY
 
 
 ____________________ Reapply consolidated project rebuild to verify repeatability ____________________
 BEGIN
-psql:database/postgres_rebuild.sql:4: NOTICE:  drop cascades to 4 other objects
+psql:database/PostgreSQL/postgres_rebuild.sql:4: NOTICE:  drop cascades to 4 other objects
 DETAIL:  drop cascades to view vw_medicine_inventory
 drop cascades to view vw_appointment_details
 drop cascades to view vw_monthly_visit_summary
@@ -2574,11 +2574,11 @@ CREATE FUNCTION
 CREATE FUNCTION
 CREATE FUNCTION
 DROP TRIGGER
+psql:database/PostgreSQL/postgres_rebuild.sql:1441: NOTICE:  trigger "trg_check_prescription_stock" for relation "prescription_item" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1446: NOTICE:  trigger "trg_decrement_prescription_stock" for relation "prescription_item" does not exist, skipping
 CREATE TRIGGER
 DROP TRIGGER
 CREATE TRIGGER
-psql:database/postgres_rebuild.sql:1441: NOTICE:  trigger "trg_check_prescription_stock" for relation "prescription_item" does not exist, skipping
-psql:database/postgres_rebuild.sql:1446: NOTICE:  trigger "trg_decrement_prescription_stock" for relation "prescription_item" does not exist, skipping
 CREATE VIEW
 CREATE VIEW
 CREATE VIEW
@@ -2596,33 +2596,33 @@ ALTER TABLE
 GRANT
 GRANT
 DROP POLICY
-psql:database/postgres_rebuild.sql:1494: NOTICE:  policy "patient_self_read" for relation "patient" does not exist, skipping
-CREATE POLICY
-DROP POLICY
-CREATE POLICY
-DROP POLICY
-psql:database/postgres_rebuild.sql:1497: NOTICE:  policy "clinic_staff_patient_access" for relation "patient" does not exist, skipping
-psql:database/postgres_rebuild.sql:1501: NOTICE:  policy "clinic_staff_staff_access" for relation "staff" does not exist, skipping
-CREATE POLICY
-DROP POLICY
-CREATE POLICY
-DROP POLICY
-psql:database/postgres_rebuild.sql:1505: NOTICE:  policy "clinic_staff_appointment_access" for relation "appointment" does not exist, skipping
-psql:database/postgres_rebuild.sql:1509: NOTICE:  policy "clinic_staff_visit_access" for relation "visit" does not exist, skipping
 CREATE POLICY
 DROP POLICY
 CREATE POLICY
 DROP POLICY
 CREATE POLICY
 DROP POLICY
-psql:database/postgres_rebuild.sql:1513: NOTICE:  policy "clinic_staff_diagnosis_access" for relation "diagnosis" does not exist, skipping
-psql:database/postgres_rebuild.sql:1517: NOTICE:  policy "clinic_staff_visit_diagnosis_access" for relation "visit_diagnosis" does not exist, skipping
-psql:database/postgres_rebuild.sql:1521: NOTICE:  policy "clinic_staff_medicine_access" for relation "medicine" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1494: NOTICE:  policy "patient_self_read" for relation "patient" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1497: NOTICE:  policy "clinic_staff_patient_access" for relation "patient" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1501: NOTICE:  policy "clinic_staff_staff_access" for relation "staff" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1505: NOTICE:  policy "clinic_staff_appointment_access" for relation "appointment" does not exist, skipping
 CREATE POLICY
-psql:database/postgres_rebuild.sql:1525: NOTICE:  policy "clinic_staff_prescription_access" for relation "prescription" does not exist, skipping
-psql:database/postgres_rebuild.sql:1529: NOTICE:  policy "clinic_staff_prescription_item_access" for relation "prescription_item" does not exist, skipping
-psql:database/postgres_rebuild.sql:1533: NOTICE:  policy "clinic_staff_payment_access" for relation "payment" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1509: NOTICE:  policy "clinic_staff_visit_access" for relation "visit" does not exist, skipping
 DROP POLICY
+CREATE POLICY
+DROP POLICY
+CREATE POLICY
+DROP POLICY
+CREATE POLICY
+DROP POLICY
+psql:database/PostgreSQL/postgres_rebuild.sql:1513: NOTICE:  policy "clinic_staff_diagnosis_access" for relation "diagnosis" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1517: NOTICE:  policy "clinic_staff_visit_diagnosis_access" for relation "visit_diagnosis" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1521: NOTICE:  policy "clinic_staff_medicine_access" for relation "medicine" does not exist, skipping
+CREATE POLICY
+DROP POLICY
+psql:database/PostgreSQL/postgres_rebuild.sql:1525: NOTICE:  policy "clinic_staff_prescription_access" for relation "prescription" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1529: NOTICE:  policy "clinic_staff_prescription_item_access" for relation "prescription_item" does not exist, skipping
+psql:database/PostgreSQL/postgres_rebuild.sql:1533: NOTICE:  policy "clinic_staff_payment_access" for relation "payment" does not exist, skipping
 CREATE POLICY
 DROP POLICY
 CREATE POLICY
@@ -2631,8 +2631,8 @@ CREATE POLICY
 
 
 ____________________ Run PostgreSQL constraints, triggers, transaction, and RLS checks ____________________
-psql:tests/postgresql_smoke.sql:11: NOTICE:  PASS sample data rows=1154
 DO
+psql:tests/postgresql_smoke.sql:11: NOTICE:  PASS sample data rows=1154
 psql:tests/postgresql_smoke.sql:68: NOTICE:  PASS foreign key rejection
 psql:tests/postgresql_smoke.sql:68: NOTICE:  PASS role check rejection
 psql:tests/postgresql_smoke.sql:68: NOTICE:  PASS unique appointment slot rejection
@@ -2641,11 +2641,11 @@ psql:tests/postgresql_smoke.sql:68: NOTICE:  PASS negative payment check rejecti
 psql:tests/postgresql_smoke.sql:68: NOTICE:  PASS payment method check rejection
 psql:tests/postgresql_smoke.sql:68: NOTICE:  PASS unique visit-diagnosis rejection
 psql:tests/postgresql_smoke.sql:68: NOTICE:  PASS appointment status check rejection
-DO
 psql:tests/postgresql_smoke.sql:68: NOTICE:  PASS prescription duration check rejection
-psql:tests/postgresql_smoke.sql:89: NOTICE:  PASS stock trigger decrement
 DO
+psql:tests/postgresql_smoke.sql:89: NOTICE:  PASS stock trigger decrement
 psql:tests/postgresql_smoke.sql:89: NOTICE:  PASS insufficient stock rejection
+DO
 SELECT 1
 BEGIN
 SAVEPOINT
@@ -2668,8 +2668,8 @@ ________________
 
 COMMIT
 DO
-psql:tests/postgresql_smoke.sql:114: NOTICE:  PASS multi-step commit
 SET
+psql:tests/postgresql_smoke.sql:114: NOTICE:  PASS multi-step commit
              set_config              
 _____________________________________
  {"app_metadata":{"patient_id":"1"}}
@@ -2677,6 +2677,7 @@ _____________________________________
 
 DO
 psql:tests/postgresql_smoke.sql:122: NOTICE:  PASS patient self-read policy
+psql:tests/postgresql_smoke.sql:130: NOTICE:  PASS contrasting pharmacist policy
 RESET
 SET
                   set_config                   
@@ -2685,8 +2686,6 @@ _______________________________________________
 (1 row)
 
 DO
-psql:tests/postgresql_smoke.sql:130: NOTICE:  PASS contrasting pharmacist policy
-psql:tests/postgresql_smoke.sql:138: NOTICE:  PASS contrasting receptionist policy
 RESET
 SET
                    set_config                    
@@ -2695,6 +2694,7 @@ _________________________________________________
 (1 row)
 
 DO
+psql:tests/postgresql_smoke.sql:138: NOTICE:  PASS contrasting receptionist policy
 RESET
 
 

@@ -42,16 +42,16 @@ Functional dependencies: [List determinants and dependent attributes for each re
 Known design note: VISIT stores patient_id and staff_id as well as appointment_id. Explain how consistency with the referenced appointment is maintained or identify the limitation and proposed correction.
 
 5. IMPLEMENTATION
-SQLite prototype database: database/Community_Health_Clinic_Fictional_Database.db
-SQLite full rebuild: database/sqlite_rebuild_with_data.sql
-PostgreSQL consolidated rebuild: database/postgres_rebuild.sql
+SQLite prototype database: database/SQLite/clinic.db
+SQLite full rebuild: database/SQLite/sqlite_rebuild_with_data.sql
+PostgreSQL consolidated rebuild: database/PostgreSQL/postgres_rebuild.sql
 Modular PostgreSQL build order:
-1. database/postgre/Community_Health_Clinic_PostgreSQL_Schema.sql
-2. database/postgre/Community_Health_Clinic_PostgreSQL_Data.sql
-3. database/postgre/Community_Health_Clinic_PostgreSQL_Functions.sql
-4. database/postgre/Community_Health_Clinic_PostgreSQL_Triggers.sql
-5. database/postgre/Community_Health_Clinic_PostgreSQL_Views.sql
-6. database/postgre/Community_Health_Clinic_Supabase_Security.sql
+1. database/PostgreSQL/schema.sql
+2. database/PostgreSQL/seed_data.sql
+3. database/PostgreSQL/functions.sql
+4. database/PostgreSQL/triggers.sql
+5. database/PostgreSQL/views.sql
+6. database/PostgreSQL/supabase_security.sql
 
 Sample data counts in the local PostgreSQL validation: 1,154 total fictional rows. Confirm per-table counts after the final hosted deployment.
 Constraints: [Summarize PK, FK, UNIQUE, NOT NULL, DEFAULT, and CHECK controls.]
@@ -117,3 +117,5 @@ E. Contribution record and integration reviews
 F. Demonstration outline (15-18 minutes) and individual question/live-task preparation (5-8 minutes)
 
 END OF DRAFT
+
+

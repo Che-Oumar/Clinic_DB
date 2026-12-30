@@ -6,7 +6,7 @@ from functools import wraps
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = ROOT / "database" / "Community_Health_Clinic_Fictional_Database.db"
+DB_PATH = ROOT / "database" / "SQLite" / "clinic.db"
 LOG_PATH = ROOT / "docs" / "sqlite_application.log"
 LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
 logger = logging.getLogger("clinic.sqlite")
@@ -109,3 +109,6 @@ def appointment_report(start_date, end_date):
           WHERE appointment_date BETWEEN ? AND ? ORDER BY appointment_date,appointment_time""",
           (start_date,end_date)).fetchall()
         return [dict(row) for row in rows]
+
+
+

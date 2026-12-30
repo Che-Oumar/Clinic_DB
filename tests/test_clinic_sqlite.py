@@ -8,8 +8,8 @@ from src import sqlite_app
 from src.run_queries import split_sql_file
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_DB = ROOT / "database" / "Community_Health_Clinic_Fictional_Database.db"
-REPORTS_SQL = ROOT / "database" / "Clinic_Management_Reports.sql"
+SOURCE_DB = ROOT / "database" / "SQLite" / "clinic.db"
+REPORTS_SQL = ROOT / "database" / "SQLite" / "Clinic_Management_Reports.sql"
 
 
 class ClinicSQLiteTests(unittest.TestCase):
@@ -99,3 +99,6 @@ class ClinicSQLiteTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+

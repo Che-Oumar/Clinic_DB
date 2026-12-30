@@ -9,3 +9,10 @@ test_seed_data_and_query_inventory (tests.test_clinic_sqlite.ClinicSQLiteTests.t
 Ran 6 tests in 0.058s
 
 OK
+
+____________________ RERUN AFTER DATABASE FOLDER ORGANIZATION ____________________
+SQLite CLI checks: PASS
+PRAGMA integrity_check returned ok.
+All SQLite tables remained readable from database/SQLite after updating paths.
+Clinic_Management_Reports.sql executed with sqlite3 -batch -bail and returned exit code 0 (18 report queries).
+Python unittest suite was not rerun: the configured Python launcher could not start in this environment.

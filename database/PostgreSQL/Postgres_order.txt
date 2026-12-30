@@ -1,0 +1,33 @@
+POSTGRESQL FILE ORDER AND USE
+
+Run postgres_rebuild.sql in the Supabase SQL Editor or with psql.
+This file builds the schema,
+inserts fictional sample data,
+creates functions, triggers, views, and security policies.
+It drops the Tables
+
+Run these files in the order shown:
+
+1. schema.sql
+   Creates the ten relational tables, keys, and constraints.
+2. seed_data.sql
+   Loads the fictional sample records.
+3. functions.sql
+   Creates database functions.
+4. triggers.sql
+   Adds prescription stock validation and stock decrement triggers.
+5. views.sql
+   Creates reusable reporting views.
+6. supabase_security.sql
+   Enables Row Level Security and adds the policies.
+
+Load the data before installing the triggers so the sample prescription items do not decrease the sample inventory a second time. Run each file once in order on a clean project.
+
+REPORTS AND TRANSACTION DEMONSTRATIONS
+
+- Run postgres_reports.sql after the database has been built to produce the PostgreSQL report results.
+- Run transaction_demo.sql only on a disposable/test database. It demonstrates prescription stock and appointment/payment transactions.
+- transactions_postgres.sql contains additional PostgreSQL transaction examples.
+
+All files in this folder target PostgreSQL. SQLite scripts and the local database are in the sibling SQLite folder.
+

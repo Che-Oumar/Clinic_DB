@@ -30,7 +30,7 @@ The hosted PostgreSQL Python workflow is not yet exercised from this environment
 
 ## Supabase deployment checklist
 
-1. Create a Supabase project and apply `database/postgres_rebuild.sql` to an empty project.
+1. Create a Supabase project and apply `database/PostgreSQL/postgres_rebuild.sql` to an empty project.
 2. Verify all ten tables, keys, checks, four views, four functions and two triggers using catalog queries.
 3. Confirm RLS is enabled on all Data API tables. Create test identities with server-controlled `app_metadata` claims for a patient and at least two clinic roles.
 4. Test anonymous access (denied), patient access (own row only), receptionist scheduling access and a contrasting role with no appointment write permission.
@@ -51,3 +51,4 @@ The hosted PostgreSQL Python workflow is not yet exercised from this environment
 ## Known limitations
 
 No cloud project or credentials were available in the workspace, so deployment and live Supabase role behavior remain unverified. Local role-policy checks used a minimal `auth.jwt()` test stub and are not Supabase deployment evidence. RLS policies depend on server-managed JWT `app_metadata` and require live testing. The PostgreSQL schema is derived from the supplied SQLite prototype; validate it against the target Supabase PostgreSQL version before final submission.
+

@@ -5,39 +5,49 @@ ____________________
 COMPLETED
 ____________________
 
-- Project README updated with setup, database overview, roles, business rules, tests, and submission notes.
-- SQLite prototype and rebuild scripts are included.
-- PostgreSQL schema, sample data, functions, triggers, views, security policies, reports, and transaction scripts are included.
-- Data dictionary, ERD source, submission summary, and editable Word report draft are included in docs/.
-- Eighteen SQLite reports and eighteen PostgreSQL reports ran locally and were logged.
-- Six SQLite workflow/integrity tests and seventeen PostgreSQL smoke checks passed locally.
-- Local PostgreSQL rebuild was applied twice and validated.
-- Python workflows write operation summaries and errors to log files.
+- The project has ten related tables, fifteen documented business rules, fictional sample data, and an ERD/data dictionary.
+- SQLite and PostgreSQL versions are present. SQL files are organized under database/SQLite and database/PostgreSQL.
+- PostgreSQL includes a consolidated rebuild and modular schema, data, function, trigger, view, security, report, and transaction scripts. The PostgreSQL folder has a run-order note.
+- The project includes eighteen SQL reports (six basic/intermediate, six joins/aggregates, and six advanced), four views, four functions, two inventory triggers, and transaction examples.
+- Python source, dependency declarations, README, and .env.example are included. Application workflows write summaries and errors to logs.
+- The editable Word report draft has screenshot evidence spaces and sections for design, queries, security, testing, teamwork, limitations, AI disclosure, and the demonstration.
 - The six-person roster is recorded as lecturer-approved.
+- After the database folder reorganization, the PostgreSQL rebuild, smoke checks, and reports passed again. See docs/postgresql_validation_log.txt.
+- After the folder reorganization, SQLite PRAGMA integrity_check returned ok, all ten tables were readable, and the report SQL ran successfully. See docs/sqlite_validation_log.txt.
+- Six SQLite Python unit tests passed in the earlier recorded run. The current environment could not start its Python launcher, so that suite was not rerun after the folder move.
 
 ____________________
 STILL REQUIRED
 ____________________
 
-- Deploy the PostgreSQL rebuild to the team’s Supabase project and record the deployment date and tester.
-- Verify the deployed tables, keys, checks, views, functions, triggers, and RLS settings.
-- Test RLS with real Supabase accounts for a patient and contrasting staff roles; save genuine results.
-- Install the project requirements and run the PostgreSQL Python workflows against the approved hosted project.
-- Add real screenshots/results to the evidence spaces in the Word report, including query output, ERD/schema, transactions, Python workflows, and Supabase role checks.
-- Fill in actual team role assignments, dated contributions, rotation tasks, and the two integration reviews in docs/team_records.md.
-- Add Jahiem Dazzel’s student ID where required.
-- Complete and submit the team peer evaluations separately.
-- Complete the team demonstration plan and prepare individual questions/live tasks.
-- Replace remaining bracketed prompts in the report with the group’s verified information, deployment outcomes, and final summary.
+Project approval and report
+- Complete the guidance document's project approval summary: title and members, problem/users, modules/tables, business rules, roles/RLS, reports, role allocation/rotation, and teaching-team decision.
+- Record the lecturer's approval reference/date for the approved six-person group where available.
+- Replace bracketed prompts in the Word report with the group's verified explanation, results, limitations, and final summary.
+- Add actual screenshots/results to the report evidence spaces: ERD/schema, report queries, transactions, Python workflows, Supabase deployment, and role-policy tests.
+- Add actual source citations (datasets, tutorials, libraries) and the group's representative AI prompts and verification process.
+
+Deployment, security, and application
+- Deploy the rebuild to the team's Supabase project and record the tester/date.
+- Verify hosted tables, primary/foreign keys, checks, views, functions, triggers, imported data, and RLS settings.
+- Test with real Supabase Auth accounts for at least two contrasting roles; record allowed and denied access outcomes, including patient self-read and relevant staff access.
+- Install requirements and run the PostgreSQL Python workflows against the approved hosted project. Verify create, read/search, update, transaction processing, and reporting without exposing credentials or real sensitive data.
+- Rerun the six SQLite Python unit tests when a working Python installation is available, then record the result.
+
+Teamwork and submission
+- Complete actual responsibility assignments, each member's dated contribution record, cross-role rotation records, and both integration reviews (after schema design and before final testing) in docs/team_records.md.
+- Retain version-control/authorship evidence and submit confidential peer evaluations separately.
+- Prepare and rehearse the 15-18 minute team demonstration and the 5-8 minute individual questions/live tasks. Ensure each member can explain the whole system and another member's module.
+- Add Jahiem Dazzel's student ID where required.
 
 ____________________
-EVIDENCE ALREADY RECORDED
+EVIDENCE FILES
 ____________________
 
 - docs/sqlite_validation_log.txt
 - docs/postgresql_validation_log.txt
 - docs/query_execution_log.txt
-- docs/sqlite_application.log (workflow log; new runs may append/update it)
+- docs/sqlite_application.log
 - docs/application.log (created when PostgreSQL workflows run)
-
-Local PostgreSQL policy checks used a test JWT stub. They are not evidence of live Supabase deployment or real-account behavior.
+- docs/testing_and_deployment.md
+- docs/team_records.md

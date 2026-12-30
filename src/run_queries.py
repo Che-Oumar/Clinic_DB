@@ -3,8 +3,8 @@ import sqlite3
 from datetime import datetime
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = ROOT / "database" / "Community_Health_Clinic_Fictional_Database.db"
-QUERIES_PATH = ROOT / "database" / "Clinic_Management_Reports.sql"
+DB_PATH = ROOT / "database" / "SQLite" / "clinic.db"
+QUERIES_PATH = ROOT / "database" / "SQLite" / "Clinic_Management_Reports.sql"
 LOG_DIR = ROOT / "docs"
 LOG_PATH = LOG_DIR / "query_execution_log.txt"
 
@@ -152,3 +152,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+

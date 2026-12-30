@@ -28,10 +28,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "pg_ctl start failed with exit code $LASTEXITCODE" }
     $started = $true
     Invoke-PsqlFile 'tests\postgresql_local_setup.sql' 'Create local auth test stub'
-    Invoke-PsqlFile 'database\postgres_rebuild.sql' 'Apply consolidated project rebuild'
-    Invoke-PsqlFile 'database\postgres_rebuild.sql' 'Reapply consolidated project rebuild to verify repeatability'
+    Invoke-PsqlFile 'database\PostgreSQL\postgres_rebuild.sql' 'Apply consolidated project rebuild'
+    Invoke-PsqlFile 'database\PostgreSQL\postgres_rebuild.sql' 'Reapply consolidated project rebuild to verify repeatability'
     Invoke-PsqlFile 'tests\postgresql_smoke.sql' 'Run PostgreSQL constraints, triggers, transaction, and RLS checks'
-    Invoke-PsqlFile 'database\postgres_reports.sql' 'Run all PostgreSQL reports'
+    Invoke-PsqlFile 'database\PostgreSQL\postgres_reports.sql' 'Run all PostgreSQL reports'
     'LOCAL POSTGRESQL VALIDATION PASSED' | Add-Content -LiteralPath $logPath -Encoding utf8
 }
 catch {
@@ -48,3 +48,5 @@ finally {
         Remove-Item -LiteralPath $resolved -Recurse -Force
     }
 }
+
+

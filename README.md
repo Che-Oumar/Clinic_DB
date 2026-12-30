@@ -37,17 +37,17 @@ Run commands from the project folder.
 4. Run SQLite reports with `python src/run_queries.py`.
 
 ## Build the database (Supabase SQL Editor)
-Run `database/postgres_rebuild.sql` on an empty or disposable project. It drops and recreates the project tables, so it must not be used where existing project data must be retained.
+Run `database/PostgreSQL/postgres_rebuild.sql` on an empty or disposable project. It drops and recreates the project tables, so it must not be used where existing project data must be retained.
 
-For modular setup, run these files in order:
-1. `database/postgre/Community_Health_Clinic_PostgreSQL_Schema.sql`
-2. `database/postgre/Community_Health_Clinic_PostgreSQL_Data.sql`
-3. `database/postgre/Community_Health_Clinic_PostgreSQL_Functions.sql`
-4. `database/postgre/Community_Health_Clinic_PostgreSQL_Triggers.sql`
-5. `database/postgre/Community_Health_Clinic_PostgreSQL_Views.sql`
-6. `database/postgre/Community_Health_Clinic_Supabase_Security.sql`
+The matching ordered instructions are also in `database/PostgreSQL/Postgres_order.txt`. For modular setup, run these files in order:
+1. `database/PostgreSQL/schema.sql`
+2. `database/PostgreSQL/seed_data.sql`
+3. `database/PostgreSQL/functions.sql`
+4. `database/PostgreSQL/triggers.sql`
+5. `database/PostgreSQL/views.sql`
+6. `database/PostgreSQL/supabase_security.sql`
 
-Install the data before the triggers so loading the fictional sample rows does not reduce the sample inventory a second time. Use `database/postgres_reports.sql` for PostgreSQL reports and `database/postgre/Community_Health_Clinic_PostgreSQL_Transaction.sql` on a disposable database for transaction demonstrations.
+Install the data before the triggers so loading the fictional sample rows does not reduce the sample inventory a second time. Use `database/PostgreSQL/postgres_reports.sql` for PostgreSQL reports and `database/PostgreSQL/transaction_demo.sql` on a disposable database for transaction demonstrations.
 
 ## Login accounts
 Create Supabase Auth users for the roles being tested. Set server-managed metadata for each test account. Example patient metadata:
@@ -103,8 +103,8 @@ Run local PostgreSQL validation (requires PostgreSQL 19 binaries):
 The query runner writes SQL, results, and errors to `docs/query_execution_log.txt`; its separator lines use underscores. SQLite workflow summaries and errors go to `docs/sqlite_application.log`, and PostgreSQL workflow summaries/errors go to `docs/application.log`. Application logs omit patient field values. Local validation results are in `docs/sqlite_validation_log.txt` and `docs/postgresql_validation_log.txt`. The local PostgreSQL policy checks use a test JWT stub; live Supabase tests are still required.
 
 ## Folders
-- `database/` - SQLite data, rebuild scripts, CRUD examples, reports, and transactions
-- `database/postgre/` - modular PostgreSQL schema, data, functions, triggers, views, security, and transaction scripts
+- `database/PostgreSQL/` - PostgreSQL rebuild, schema, data, functions, triggers, views, security, reports, and transaction scripts
+- `database/SQLite/` - SQLite prototype, rebuild scripts, CRUD examples, reports, and transaction examples
 - `src/` - SQLite and PostgreSQL workflows and the report query runner
 - `tests/` - automated SQLite checks and PostgreSQL validation scripts
 - `docs/` - ERD, dictionary, project report, logs, deployment record, and editable report draft
@@ -130,10 +130,10 @@ Record role assignments, each member's actual work, cross-role rotation, and the
 - `docs/query_execution_log.txt` - SQLite query results
 - `docs/sqlite_validation_log.txt` and `docs/postgresql_validation_log.txt` - local test results
 - `docs/sqlite_application.log` and `docs/application.log` - Python workflow logs created when those workflows run
-- `docs/Community_Health_Clinic_Group_Project_Report_Draft.docx` - editable Word report with screenshot evidence spaces
+- `docs/project_report_draft.docx` - editable Word report with screenshot evidence spaces
 
 ## SQLite Prototype
-The included prototype is `database/Community_Health_Clinic_Fictional_Database.db`. Rebuild the schema and supplied sample data from empty with `database/sqlite_rebuild_with_data.sql`. SQLite is the local prototype; PostgreSQL/Supabase is the final deployment stage.
+The included prototype is `database/SQLite/clinic.db`. Rebuild the schema and supplied sample data from empty with `database/SQLite/sqlite_rebuild_with_data.sql`. SQLite is the local prototype; PostgreSQL/Supabase is the final deployment stage.
 
 ## AI Declaration
 OpenAI Codex was used to organize project requirements and prepare code and documentation drafts. The group should add representative prompts, describe its own verification, and cite any additional source material or libraries it consulted.
@@ -143,3 +143,7 @@ OpenAI Codex was used to organize project requirements and prepare code and docu
 - All 18 SQLite and all 18 PostgreSQL reports ran locally; the consolidated PostgreSQL rebuild was run twice successfully.
 - Six SQLite workflow/integrity tests and 17 PostgreSQL smoke checks passed locally.
 - Live Supabase deployment, real Supabase role behavior, hosted Python workflows, screenshots, and team contribution evidence still need to be completed and recorded.
+
+
+
+
