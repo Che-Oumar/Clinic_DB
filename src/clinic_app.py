@@ -1,4 +1,5 @@
-"""PostgreSQL clinic integration layer. Reads DATABASE_URL from the environment."""
+#PostgreSQL clinic integration layer. Reads DATABASE_URL from the environment
+
 import logging
 import os
 from contextlib import contextmanager

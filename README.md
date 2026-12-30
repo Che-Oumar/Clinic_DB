@@ -31,6 +31,8 @@ Python, SQLite, PostgreSQL, Supabase, psycopg, and python-dotenv.
 
 The SQL policies use lowercase `clinic_role` claims: `receptionist`, `doctor`, `nurse`, `pharmacist`, or `admin`. Patient self-read uses the `patient_id` claim. Set these values in Supabase `app_metadata` from a trusted administrative process; users must not set their own access claims.
 
+The current psycopg app connects with the `postgres` database role from the private `DATABASE_URL`. That role has `BYPASSRLS`, so this is a trusted server-side workflow and does not enforce per-user RLS. Never expose `.env` or this connection to a client. Real user-facing role checks must use Supabase Auth/JWT-backed access.
+
 ## Setup
 
 Run commands from the project folder.
@@ -137,6 +139,7 @@ Record role assignments, each member's actual work, cross-role rotation, and the
 - `docs/testing_and_deployment.md` - test plan and cloud evidence checklist
 - `docs/query_execution_log.txt` - SQLite query results
 - `docs/sqlite_validation_log.txt` and `docs/postgresql_validation_log.txt` - local test results
+- `docs/supabase_live_validation_log.txt` - live RLS/catalog and role-claim checks
 - `docs/sqlite_application.log` and `docs/application.log` - Python workflow logs created when those workflows run
 - `docs/project_report_draft.docx` - editable Word report with screenshot evidence spaces
 
@@ -151,6 +154,7 @@ OpenAI Codex was used to organize project requirements and prepare code and docu
 - All 18 SQLite and all 18 PostgreSQL reports ran locally; the consolidated PostgreSQL rebuild was run twice successfully.
 - Six SQLite workflow/integrity tests and 17 PostgreSQL smoke checks passed locally.
 - Live Supabase deployment, real Supabase role behavior, hosted Python workflows, screenshots, and team contribution evidence still need to be completed and recorded.
+
 
 
 

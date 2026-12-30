@@ -93,8 +93,8 @@ SQLite rollback and PostgreSQL commit/rollback checks: passed locally; see docs/
 18 SQLite reports and 18 PostgreSQL reports: passed locally; see docs/query_execution_log.txt and docs/postgresql_validation_log.txt.
 Python SQLite create/search/update workflow: passed locally; see docs/sqlite_validation_log.txt.
 Python SQLite appointment/visit/payment workflow: passed locally; see docs/sqlite_validation_log.txt.
-Python PostgreSQL workflow: [RUN AFTER INSTALLING requirements.txt AGAINST PROJECT DATABASE]
-Local PostgreSQL RLS policy checks with a test auth.jwt() stub: passed; live Supabase role comparison and screenshots: [ADD AFTER CLOUD DEPLOYMENT].
+Python PostgreSQL connection check passed; the hosted appointment report returned 240 rows. Hosted patient CRUD, appointment scheduling and payment workflows still need testing. The direct postgres connection bypasses RLS, so it is trusted-server only. See docs/application.log.
+Local PostgreSQL RLS checks with a test auth.jwt() stub: passed. Live Supabase catalog check found RLS on all ten tables and 11 policies; controlled patient and pharmacist role-claim checks passed. See docs/supabase_live_validation_log.txt. Real Supabase Auth-account checks and screenshots remain to be added.
 
 11. TEAMWORK AND CONTRIBUTIONS
 Use actual version history and dated task records from docs/team_records.md. Add each member's specific work and evidence. Include the two required integration review records and submit confidential peer evaluation separately.
@@ -117,5 +117,7 @@ E. Contribution record and integration reviews
 F. Demonstration outline (15-18 minutes) and individual question/live-task preparation (5-8 minutes)
 
 END OF DRAFT
+
+
 
 

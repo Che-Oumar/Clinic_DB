@@ -1,7 +1,6 @@
 -- PostgreSQL versions of the 18 clinic reporting queries. Views are created by postgres_rebuild.sql.
--- ============================================================
+
 -- 6 BASIC / INTERMEDIATE REPORT QUERIES
--- ============================================================
 
 -- Q1. Patient directory
 SELECT patient_id, first_name, last_name, date_of_birth, phone, email
@@ -12,7 +11,7 @@ ORDER BY last_name, first_name;
 SELECT appointment_id, appointment_date, appointment_time, patient_name,
        staff_name, reason, status
 FROM vw_appointment_details
-WHERE appointment_date BETWEEN '2026-01-01' AND '2026-12-31'
+WHERE appointment_date BETWEEN '2025-06-06' AND '2026-12-31'
 ORDER BY appointment_date, appointment_time;
 
 -- Q3. Upcoming appointments that are still scheduled

@@ -1,0 +1,31 @@
+SUPABASE LIVE VALIDATION LOG
+____________________
+Validation time: 2026-12-30 17:27:27 -04:00
+Connection source: DATABASE_URL loaded privately from the project .env file
+Connection check: PASS using src/clinic_app.py --check-connection
+Database server: PostgreSQL 17.12
+Connected database role: postgres
+
+SCHEMA AND RLS CATALOG CHECK
+____________________
+Public project tables found: 10
+Tables with RLS enabled: 10 of 10
+RLS policies found: 11; all target the authenticated role
+
+READ-ONLY ROLE-CLAIM CHECKS
+____________________
+The checks ran in a read-only transaction after SET LOCAL ROLE authenticated. The transaction was rolled back.
+Patient claim patient_id=1: 1 patient row visible; 0 appointment rows visible. PASS
+Pharmacist claim: 10 medicine rows visible; 0 appointment rows visible. PASS
+
+LIMITS
+____________________
+These were live database policy checks using controlled request.jwt.claims session values. They were not tests using real Supabase Auth accounts. Hosted appointment report passed (240 rows). Hosted patient create/search/update, appointment scheduling, and payment workflows remain outstanding. No credentials or patient records are included in this log.
+
+PYTHON WORKFLOW CONNECTION
+____________________
+A Python appointment_report query completed against the hosted database and returned 240 rows. The app log records the operation and row count without patient details.
+Database role check: postgres has rolbypassrls=true; these direct psycopg workflows are trusted server-side operations and do not enforce per-user RLS.
+Hosted patient create/search/update, appointment scheduling, and payment workflows remain untested.
+
+

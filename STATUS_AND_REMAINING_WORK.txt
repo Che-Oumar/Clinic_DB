@@ -31,8 +31,10 @@ Deployment, security, and application
 - Deploy the rebuild to the team's Supabase project and record the tester/date.
 - Verify hosted tables, primary/foreign keys, checks, views, functions, triggers, imported data, and RLS settings.
 - Test with real Supabase Auth accounts for at least two contrasting roles; record allowed and denied access outcomes, including patient self-read and relevant staff access.
-- Correct the private DATABASE_URL in .env: a read-only Python connection check reached the Supabase pooler, but Supabase rejected the configured postgres login. Do not paste credentials into chat or project files other than the private .env.
-- After correcting the connection string, run `python -m src.clinic_app --check-connection`, then run the PostgreSQL Python workflows against the approved hosted project. Verify create, read/search, update, transaction processing, and reporting without exposing credentials or real sensitive data.
+- The Python connection check now passes. Live catalog inspection found RLS enabled on all ten tables and eleven policies; patient and pharmacist role-claim checks passed. Evidence is in docs/supabase_live_validation_log.txt.
+- The current psycopg app connects as the postgres role, which has BYPASSRLS. Keep that DATABASE_URL server-side; it does not give app workflows per-user RLS. If user-scoped Python access is required, add Supabase Auth/JWT-backed requests and test with real Auth accounts.
+- The hosted Python appointment report now passed with 240 rows. Run hosted Python patient create/search/update, appointment scheduling, and payment workflows; add safe screenshots.
+- Test with real Supabase Auth accounts because the live role-claim check used controlled session claims, not Auth logins.
 - Rerun the six SQLite Python unit tests when a working Python installation is available, then record the result.
 
 Teamwork and submission
@@ -47,6 +49,7 @@ ____________________
 
 - docs/sqlite_validation_log.txt
 - docs/postgresql_validation_log.txt
+- docs/supabase_live_validation_log.txt
 - docs/query_execution_log.txt
 - docs/sqlite_application.log
 - docs/application.log (includes the sanitized failed connection-check record)
