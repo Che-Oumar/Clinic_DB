@@ -51,8 +51,16 @@ def connection():
     url = os.environ.get("DATABASE_URL")
     if not url:
         raise RuntimeError("Set DATABASE_URL using your private Supabase connection string.")
-    with psycopg.connect(url, row_factory=dict_row) as conn:
+    with psycopg.connect(url, sslmode="require", row_factory=dict_row) as conn:
         yield conn
+
+
+@logged_operation
+def check_connection():
+    """Verify the configured PostgreSQL/Supabase connection without changing data."""
+    with connection() as conn:
+        return conn.execute("""SELECT current_database() AS database_name,
+            current_user AS database_role, current_setting('server_version') AS server_version""").fetchone()
 
 
 @logged_operation
@@ -111,3 +119,21 @@ def appointment_report(start_date, end_date):
           staff_name,reason,status FROM vw_appointment_details
           WHERE appointment_date BETWEEN %s::date AND %s::date ORDER BY appointment_date,appointment_time""",
           (start_date,end_date)).fetchall()
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Community Health Clinic PostgreSQL app")
+    parser.add_argument("--check-connection", action="store_true",
+                        help="check the DATABASE_URL connection without changing data")
+    args = parser.parse_args()
+    if not args.check_connection:
+        parser.error("use --check-connection to verify the configured PostgreSQL connection")
+    try:
+        details = check_connection()
+    except Exception:
+        print("PostgreSQL connection failed. Check DATABASE_URL; details are in docs/application.log.")
+        raise SystemExit(1)
+    print("PostgreSQL connection successful.")
+    print("Database: {database_name}; role: {database_role}; server: {server_version}".format(**details))

@@ -1475,7 +1475,9 @@ SELECT medicine_id, medicine_name, category, unit_price, stock_quantity,
 FROM medicine;
 
 
--- RLS policy setup for Supabase. No policy is granted to anon.
+-- Supabase RLS setup, mirrored from supabase_security.sql.
+-- Supabase provides the authenticated role and auth.jwt(); local PostgreSQL needs test stubs.
+-- No policy is granted to anon.
 ALTER TABLE patient ENABLE ROW LEVEL SECURITY;
 ALTER TABLE staff ENABLE ROW LEVEL SECURITY;
 ALTER TABLE medicine ENABLE ROW LEVEL SECURITY;

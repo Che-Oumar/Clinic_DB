@@ -29,5 +29,9 @@ REPORTS AND TRANSACTION DEMONSTRATIONS
 - Run transaction_demo.sql only on a disposable/test database. It demonstrates prescription stock and appointment/payment transactions.
 - transactions_postgres.sql contains additional PostgreSQL transaction examples.
 
+The security file is intended for Supabase, which provides the authenticated role and auth.jwt(). For a plain local PostgreSQL server, run tests/postgresql_local_setup.sql before the consolidated rebuild to create local test stubs. Do not use those stubs as a Supabase replacement.
+
 All files in this folder target PostgreSQL. SQLite scripts and the local database are in the sibling SQLite folder.
+
+
 

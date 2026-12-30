@@ -18,7 +18,7 @@ This file is a test plan and evidence template. Blank evidence fields are not te
 | Q-01 | Reporting | Execute all 18 reports against SQLite and PostgreSQL | All reports complete | `query_execution_log.txt` and `postgresql_validation_log.txt` | Passed locally |
 | P-01 | Python | SQLite patient create/search/update | New ID, matching patient, and one updated row | `sqlite_validation_log.txt` and `sqlite_application.log` | Passed locally |
 | P-02 | Python | SQLite appointment and visit/payment workflow | Appointment, visit, and payment linked correctly | `sqlite_validation_log.txt` and `sqlite_application.log` | Passed locally |
-| P-03 | Python | PostgreSQL app against the hosted project | Hosted create/search/update and appointment/payment/report workflows complete | Application log and safe screenshots | Not run: install dependencies and connect to project |
+| P-03 | Python | PostgreSQL app against the hosted project | Hosted create/search/update and appointment/payment/report workflows complete | Application log and safe screenshots | Blocked: Python connection check ran; Supabase rejected the configured login for user postgres. Correct DATABASE_URL before workflow tests. |
 | S-01 | Security | Patient, pharmacist, and receptionist policy comparison in local PostgreSQL | Patient sees own patient row; staff access differs by role | `postgresql_validation_log.txt` (test JWT stub) | Passed locally |
 | S-02 | Security | Repeat role comparison with Supabase Auth test accounts | Live RLS matches intended role access | Supabase SQL results/screenshots | Not run: project access required |
 
@@ -26,7 +26,7 @@ This file is a test plan and evidence template. Blank evidence fields are not te
 
 The SQLite report runner records SQL, returned rows and errors in `query_execution_log.txt`, with underscore separators. Local SQLite checks are recorded in `sqlite_validation_log.txt`; local PostgreSQL schema, data, constraint, trigger, transaction, policy-stub, and report checks are recorded in `postgresql_validation_log.txt`. The SQLite and PostgreSQL Python modules each write operation start, completion summaries and exceptions to separate application logs. Patient field values are not written to those application logs.
 
-The hosted PostgreSQL Python workflow is not yet exercised from this environment because psycopg is not installed here. Install `requirements.txt` and run it against the team’s approved hosted project before marking that row complete. Local PostgreSQL SQL checks used PostgreSQL 19 with a small `auth.jwt()` stub, so they validate SQL and policy predicates but do not count as Supabase account evidence.
+The Python `--check-connection` command is implemented and was run against the DATABASE_URL in `.env`. The Supabase pooler resolved, but rejected the configured login for user `postgres`; no database workflow ran against the hosted project. Update `.env` using the current connection string from the Supabase project settings, then rerun the check and hosted workflows. Do not share or commit the connection string. Local PostgreSQL SQL checks used PostgreSQL 19 with a small `auth.jwt()` stub, so they validate SQL and policy predicates but do not count as Supabase account evidence.
 
 ## Supabase deployment checklist
 
@@ -50,5 +50,5 @@ The hosted PostgreSQL Python workflow is not yet exercised from this environment
 
 ## Known limitations
 
-No cloud project or credentials were available in the workspace, so deployment and live Supabase role behavior remain unverified. Local role-policy checks used a minimal `auth.jwt()` test stub and are not Supabase deployment evidence. RLS policies depend on server-managed JWT `app_metadata` and require live testing. The PostgreSQL schema is derived from the supplied SQLite prototype; validate it against the target Supabase PostgreSQL version before final submission.
+A Supabase DATABASE_URL is configured locally, but the read-only connection check was rejected by the server for the configured `postgres` login. Deployment and live Supabase role behavior remain unverified until the team installs the current valid connection string and verifies test accounts. Local role-policy checks used a minimal `auth.jwt()` test stub and are not Supabase deployment evidence. RLS policies depend on server-managed JWT `app_metadata` and require live testing. The PostgreSQL schema is derived from the supplied SQLite prototype; validate it against the target Supabase PostgreSQL version before final submission.
 

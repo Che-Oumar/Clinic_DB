@@ -1,0 +1,78 @@
+2026-12-30 17:02:00,645 INFO operation_start name=check_connection
+2026-12-30 17:02:09,708 ERROR operation_failed name=check_connection error_type=OperationalError
+Traceback (most recent call last):
+  File "C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\src\clinic_app.py", line 39, in wrapped
+    result = function(*args, **kwargs)
+  File "C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\src\clinic_app.py", line 61, in check_connection
+    with connection() as conn:
+         ~~~~~~~~~~^^
+  File "C:\Users\cheou\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 203, in __enter__
+    return next(self.gen)
+  File "C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\src\clinic_app.py", line 54, in connection
+    with psycopg.connect(url, sslmode="require", row_factory=dict_row) as conn:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cheou\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\psycopg\connection.py", line 134, in connect
+    raise new_ex.with_traceback(None)
+psycopg.OperationalError: connection failed: connection to server at "100.62.244.33", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+Multiple connection attempts failed. All failures were:
+- host: 'aws-2-us-east-1.pooler.supabase.com', port: '5432', hostaddr: '34.192.245.168': connection failed: connection to server at "34.192.245.168", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+- host: 'aws-2-us-east-1.pooler.supabase.com', port: '5432', hostaddr: '34.237.23.202': connection failed: connection to server at "34.237.23.202", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+- host: 'aws-2-us-east-1.pooler.supabase.com', port: '5432', hostaddr: '100.62.244.33': connection failed: connection to server at "100.62.244.33", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+2026-12-30 17:07:07,890 INFO operation_start name=check_connection
+2026-12-30 17:07:16,772 ERROR operation_failed name=check_connection error_type=OperationalError
+Traceback (most recent call last):
+  File "C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\src\clinic_app.py", line 39, in wrapped
+    result = function(*args, **kwargs)
+  File "C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\src\clinic_app.py", line 61, in check_connection
+    with connection() as conn:
+         ~~~~~~~~~~^^
+  File "C:\Users\cheou\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 203, in __enter__
+    return next(self.gen)
+  File "C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\src\clinic_app.py", line 54, in connection
+    with psycopg.connect(url, sslmode="require", row_factory=dict_row) as conn:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cheou\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\psycopg\connection.py", line 134, in connect
+    raise new_ex.with_traceback(None)
+psycopg.OperationalError: connection failed: connection to server at "34.192.245.168", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+Multiple connection attempts failed. All failures were:
+- host: 'aws-2-us-east-1.pooler.supabase.com', port: '5432', hostaddr: '100.62.244.33': connection failed: connection to server at "100.62.244.33", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+- host: 'aws-2-us-east-1.pooler.supabase.com', port: '5432', hostaddr: '34.237.23.202': connection failed: connection to server at "34.237.23.202", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+- host: 'aws-2-us-east-1.pooler.supabase.com', port: '5432', hostaddr: '34.192.245.168': connection failed: connection to server at "34.192.245.168", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+2026-12-30 17:11:32,219 INFO operation_start name=check_connection
+2026-12-30 17:11:42,263 ERROR operation_failed name=check_connection error_type=OperationalError
+Traceback (most recent call last):
+  File "C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\src\clinic_app.py", line 39, in wrapped
+    result = function(*args, **kwargs)
+  File "C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\src\clinic_app.py", line 61, in check_connection
+    with connection() as conn:
+         ~~~~~~~~~~^^
+  File "C:\Users\cheou\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 203, in __enter__
+    return next(self.gen)
+  File "C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\src\clinic_app.py", line 54, in connection
+    with psycopg.connect(url, sslmode="require", row_factory=dict_row) as conn:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cheou\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\psycopg\connection.py", line 134, in connect
+    raise new_ex.with_traceback(None)
+psycopg.OperationalError: connection failed: connection to server at "34.192.245.168", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+Multiple connection attempts failed. All failures were:
+- host: 'aws-2-us-east-1.pooler.supabase.com', port: '5432', hostaddr: '34.237.23.202': connection failed: connection to server at "34.237.23.202", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+- host: 'aws-2-us-east-1.pooler.supabase.com', port: '5432', hostaddr: '100.62.244.33': connection failed: connection to server at "100.62.244.33", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+- host: 'aws-2-us-east-1.pooler.supabase.com', port: '5432', hostaddr: '34.192.245.168': connection failed: connection to server at "34.192.245.168", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+2026-12-30 17:15:55,630 INFO operation_start name=check_connection
+2026-12-30 17:15:55,692 ERROR operation_failed name=check_connection error_type=OperationalError
+Traceback (most recent call last):
+  File "C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\src\clinic_app.py", line 39, in wrapped
+    result = function(*args, **kwargs)
+  File "C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\src\clinic_app.py", line 61, in check_connection
+    with connection() as conn:
+         ~~~~~~~~~~^^
+  File "C:\Users\cheou\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 203, in __enter__
+    return next(self.gen)
+  File "C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\src\clinic_app.py", line 54, in connection
+    with psycopg.connect(url, sslmode="require", row_factory=dict_row) as conn:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cheou\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\psycopg\connection.py", line 101, in connect
+    attempts = conninfo_attempts(params)
+  File "C:\Users\cheou\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\psycopg\_conninfo_attempts.py", line 55, in conninfo_attempts
+    raise last_exc
+psycopg.OperationalError: failed to resolve host 'db.lvbkaynvggwjhwdzdpal.supabase.co': [Errno 11001] getaddrinfo failed

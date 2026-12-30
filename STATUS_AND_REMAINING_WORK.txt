@@ -31,7 +31,8 @@ Deployment, security, and application
 - Deploy the rebuild to the team's Supabase project and record the tester/date.
 - Verify hosted tables, primary/foreign keys, checks, views, functions, triggers, imported data, and RLS settings.
 - Test with real Supabase Auth accounts for at least two contrasting roles; record allowed and denied access outcomes, including patient self-read and relevant staff access.
-- Install requirements and run the PostgreSQL Python workflows against the approved hosted project. Verify create, read/search, update, transaction processing, and reporting without exposing credentials or real sensitive data.
+- Correct the private DATABASE_URL in .env: a read-only Python connection check reached the Supabase pooler, but Supabase rejected the configured postgres login. Do not paste credentials into chat or project files other than the private .env.
+- After correcting the connection string, run `python -m src.clinic_app --check-connection`, then run the PostgreSQL Python workflows against the approved hosted project. Verify create, read/search, update, transaction processing, and reporting without exposing credentials or real sensitive data.
 - Rerun the six SQLite Python unit tests when a working Python installation is available, then record the result.
 
 Teamwork and submission
@@ -48,6 +49,6 @@ ____________________
 - docs/postgresql_validation_log.txt
 - docs/query_execution_log.txt
 - docs/sqlite_application.log
-- docs/application.log (created when PostgreSQL workflows run)
+- docs/application.log (includes the sanitized failed connection-check record)
 - docs/testing_and_deployment.md
 - docs/team_records.md

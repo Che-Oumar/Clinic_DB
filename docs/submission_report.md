@@ -48,7 +48,7 @@ The PostgreSQL script enables RLS on all ten tables. Anonymous access receives n
 
 ## 7. Testing, limitations and evidence status
 
-Local SQLite and PostgreSQL validation passed for the checks recorded in [testing_and_deployment.md](testing_and_deployment.md). The included data supports local report evaluation. Live Supabase deployment, live Supabase RLS outcomes, and hosted PostgreSQL Python connectivity are not evidenced yet. Local PostgreSQL verification used a test `auth.jwt()` stub and is documented in `postgresql_validation_log.txt`. The lecturer approved the six-person group. Team contributions, integration-review records, peer evaluations and demonstration evidence must be completed by the actual group. No fabricated evidence is included.
+Local SQLite and PostgreSQL validation passed for the checks recorded in [testing_and_deployment.md](testing_and_deployment.md). The included data supports local report evaluation. A Python read-only Supabase connection check was attempted, but the server rejected the configured `postgres` login from `.env`; hosted Python workflows have not run. Live Supabase deployment and live RLS outcomes are not evidenced yet. Local PostgreSQL verification used a test `auth.jwt()` stub and is documented in `postgresql_validation_log.txt`. The lecturer approved the six-person group. Team contributions, integration-review records, peer evaluations and demonstration evidence must be completed by the actual group. No fabricated evidence is included.
 
 ## 8. AI and source disclosure
 

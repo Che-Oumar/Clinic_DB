@@ -1,4 +1,8 @@
--- RLS policy setup for Supabase. No policy is granted to anon.
+-- Supabase RLS setup. Apply after the schema has been created.
+-- Supabase provides the authenticated role and auth.jwt(); do not create local test stubs here.
+-- This is the canonical security SQL file. postgres_rebuild.sql mirrors this block
+-- so the one-file rebuild also works in the Supabase SQL Editor.
+-- No policy is granted to anon.
 ALTER TABLE patient ENABLE ROW LEVEL SECURITY;
 ALTER TABLE staff ENABLE ROW LEVEL SECURITY;
 ALTER TABLE medicine ENABLE ROW LEVEL SECURITY;

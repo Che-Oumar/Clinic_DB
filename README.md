@@ -38,7 +38,8 @@ Run commands from the project folder.
 1. Install Python 3.10 or later, then run `pip install -r requirements.txt`.
 2. Copy `.env.example` to `.env` and set `DATABASE_URL` to the private PostgreSQL connection string. `.env` is ignored by Git. Never submit it or place a service-role key in an application.
 3. Use `src/sqlite_app.py` for local SQLite workflows or `src/clinic_app.py` for PostgreSQL workflows.
-4. Run SQLite reports with `python src/run_queries.py`.
+4. Check the configured Supabase connection with `python -m src.clinic_app --check-connection`. The app reads the private `DATABASE_URL` from `.env` and requires TLS.
+5. Run SQLite reports with `python src/run_queries.py`.
 
 ## Build the database (Supabase SQL Editor)
 
@@ -150,6 +151,9 @@ OpenAI Codex was used to organize project requirements and prepare code and docu
 - All 18 SQLite and all 18 PostgreSQL reports ran locally; the consolidated PostgreSQL rebuild was run twice successfully.
 - Six SQLite workflow/integrity tests and 17 PostgreSQL smoke checks passed locally.
 - Live Supabase deployment, real Supabase role behavior, hosted Python workflows, screenshots, and team contribution evidence still need to be completed and recorded.
+
+
+
 
 
 
