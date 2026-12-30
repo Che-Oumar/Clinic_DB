@@ -1,3 +1,145 @@
-# Clinic_DB
-Group Project For DB I
-https://docs.google.com/document/d/1khOjZJ1HKKbtEAfOPXmYYUFOB1-dWthwNxDhD41PJtw/edit?usp=sharing
+# Community Health Clinic Database Project
+
+## The problem
+The clinic needs linked records for patients, staff, appointments, visits, diagnoses, prescriptions, medicines, and payments. This database reduces repeated entry, protects data quality, and supports clinic operations and reporting. All records are fictional.
+
+## Database
+The database has ten related tables: PATIENT, STAFF, APPOINTMENT, VISIT, DIAGNOSIS, VISIT_DIAGNOSIS, MEDICINE, PRESCRIPTION, PRESCRIPTION_ITEM, and PAYMENT. The ERD is in `docs/erd.md`, the column-level dictionary is in `docs/data_dictionary.md`, and business rules and normalization are in `docs/submission_report.md`.
+
+## Technology
+Python, SQLite, PostgreSQL, Supabase, psycopg, and python-dotenv.
+
+## What it does
+- Patient records: create, search, and update contact information
+- Appointment scheduling: assign a patient and staff member to an available time slot
+- Clinical records: link appointments to visits and visits to diagnoses
+- Prescriptions and inventory: record prescribed medicine and automatically reject or reduce stock
+- Payments: record visit payments and report payment totals
+- Reporting: provide 18 business queries and four reusable views
+- Security: apply Supabase Row Level Security (RLS) policies for patients and clinic staff
+
+## Role-based access
+- Patient: read only their own patient record
+- Receptionist: manage patient and appointment records and payment records
+- Doctor: access patient, appointment, visit, diagnosis, medicine, and prescription workflows
+- Nurse: access patient, appointment, visit, and diagnosis workflows
+- Pharmacist: access medicine and prescription workflows
+- Administrator: manage all clinic modules
+
+The SQL policies use lowercase `clinic_role` claims: `receptionist`, `doctor`, `nurse`, `pharmacist`, or `admin`. Patient self-read uses the `patient_id` claim. Set these values in Supabase `app_metadata` from a trusted administrative process; users must not set their own access claims.
+
+## Setup
+Run commands from the project folder.
+
+1. Install Python 3.10 or later, then run `pip install -r requirements.txt`.
+2. Copy `.env.example` to `.env` and set `DATABASE_URL` to the private PostgreSQL connection string. `.env` is ignored by Git. Never submit it or place a service-role key in an application.
+3. Use `src/sqlite_app.py` for local SQLite workflows or `src/clinic_app.py` for PostgreSQL workflows.
+4. Run SQLite reports with `python src/run_queries.py`.
+
+## Build the database (Supabase SQL Editor)
+Run `database/postgres_rebuild.sql` on an empty or disposable project. It drops and recreates the project tables, so it must not be used where existing project data must be retained.
+
+For modular setup, run these files in order:
+1. `database/postgre/Community_Health_Clinic_PostgreSQL_Schema.sql`
+2. `database/postgre/Community_Health_Clinic_PostgreSQL_Data.sql`
+3. `database/postgre/Community_Health_Clinic_PostgreSQL_Functions.sql`
+4. `database/postgre/Community_Health_Clinic_PostgreSQL_Triggers.sql`
+5. `database/postgre/Community_Health_Clinic_PostgreSQL_Views.sql`
+6. `database/postgre/Community_Health_Clinic_Supabase_Security.sql`
+
+Install the data before the triggers so loading the fictional sample rows does not reduce the sample inventory a second time. Use `database/postgres_reports.sql` for PostgreSQL reports and `database/postgre/Community_Health_Clinic_PostgreSQL_Transaction.sql` on a disposable database for transaction demonstrations.
+
+## Login accounts
+Create Supabase Auth users for the roles being tested. Set server-managed metadata for each test account. Example patient metadata:
+
+```json
+{"patient_id": 1}
+```
+
+Example doctor metadata:
+
+```json
+{"clinic_role": "doctor"}
+```
+
+Use contrasting accounts, such as a patient and a pharmacist or receptionist, to verify that policies produce different results. Record genuine results in `docs/testing_and_deployment.md`. Do not put passwords, keys, or tokens in project files.
+
+## Business rules
+1. `patient_id` and `staff_id` uniquely identify patients and staff.
+2. Every appointment references one existing patient and one existing staff member.
+3. A staff member cannot have two appointments at the same date and time.
+4. Appointments require a date, time, reason, and status. Status is `Scheduled`, `Completed`, `Cancelled`, or `No-show`.
+5. An appointment may have no visit or one visit. `VISIT.appointment_id` is unique.
+6. Each visit references one appointment, patient, and staff member and has a visit date.
+7. Visits and diagnoses have a many-to-many relationship; a visit-diagnosis pair cannot repeat.
+8. A visit may have multiple prescriptions. Each prescription references one visit and one staff member.
+9. Prescriptions and medicines have a many-to-many relationship through PRESCRIPTION_ITEM; a medicine appears at most once per prescription.
+10. Each payment references one visit; a visit may have multiple payments.
+11. Patient email is unique when supplied. Staff email, diagnosis name and code, and medicine name are required to be unique.
+12. Staff role is limited to `Doctor`, `Nurse`, `Receptionist`, or `Pharmacist`.
+13. Medicine price, medicine stock, and payment amount cannot be negative. Prescription duration and quantity must be positive.
+14. Payment method is `Cash`, `Card`, or `Insurance`; payment status is `Paid`, `Pending`, or `Waived`.
+15. The PostgreSQL trigger rejects a prescription item when stock is insufficient and decreases stock after a valid insert.
+
+## Testing
+Run local SQLite tests:
+
+```powershell
+python -m unittest discover -s tests -t . -v
+```
+
+Run the SQLite query log:
+
+```powershell
+python src/run_queries.py
+```
+
+Run local PostgreSQL validation (requires PostgreSQL 19 binaries):
+
+```powershell
+.\tests\run_postgresql_validation.ps1
+```
+
+The query runner writes SQL, results, and errors to `docs/query_execution_log.txt`; its separator lines use underscores. SQLite workflow summaries and errors go to `docs/sqlite_application.log`, and PostgreSQL workflow summaries/errors go to `docs/application.log`. Application logs omit patient field values. Local validation results are in `docs/sqlite_validation_log.txt` and `docs/postgresql_validation_log.txt`. The local PostgreSQL policy checks use a test JWT stub; live Supabase tests are still required.
+
+## Folders
+- `database/` - SQLite data, rebuild scripts, CRUD examples, reports, and transactions
+- `database/postgre/` - modular PostgreSQL schema, data, functions, triggers, views, security, and transaction scripts
+- `src/` - SQLite and PostgreSQL workflows and the report query runner
+- `tests/` - automated SQLite checks and PostgreSQL validation scripts
+- `docs/` - ERD, dictionary, project report, logs, deployment record, and editable report draft
+
+## Contributions
+The lecturer approved this six-person group:
+
+- Aidan Francis - 500001289
+- Joshua Langford - 500001773
+- Melissa Knight - 500000537
+- Che-Oumar Weston - 500001890
+- Jahiem Dazzel - student ID to add
+- Trevern Lamontigne - 500002227
+
+Record role assignments, each member's actual work, cross-role rotation, and the two integration reviews in `docs/team_records.md`. Do not invent dates or evidence. Submit confidential peer evaluations separately.
+
+## Documentation and Evidence
+- `docs/submission_report.md` - project design and implementation summary
+- `docs/Group_Project_Report_Draft.txt` - plain-text working report draft
+- `docs/erd.md` - ERD source
+- `docs/data_dictionary.md` - PostgreSQL column types, keys, and constraints
+- `docs/testing_and_deployment.md` - test plan and cloud evidence checklist
+- `docs/query_execution_log.txt` - SQLite query results
+- `docs/sqlite_validation_log.txt` and `docs/postgresql_validation_log.txt` - local test results
+- `docs/sqlite_application.log` and `docs/application.log` - Python workflow logs created when those workflows run
+- `docs/Community_Health_Clinic_Group_Project_Report_Draft.docx` - editable Word report with screenshot evidence spaces
+
+## SQLite Prototype
+The included prototype is `database/Community_Health_Clinic_Fictional_Database.db`. Rebuild the schema and supplied sample data from empty with `database/sqlite_rebuild_with_data.sql`. SQLite is the local prototype; PostgreSQL/Supabase is the final deployment stage.
+
+## AI Declaration
+OpenAI Codex was used to organize project requirements and prepare code and documentation drafts. The group should add representative prompts, describe its own verification, and cite any additional source material or libraries it consulted.
+
+## Additional implementation and submission notes
+- PostgreSQL sample data is derived from the SQLite project and contains 1,154 fictional rows.
+- All 18 SQLite and all 18 PostgreSQL reports ran locally; the consolidated PostgreSQL rebuild was run twice successfully.
+- Six SQLite workflow/integrity tests and 17 PostgreSQL smoke checks passed locally.
+- Live Supabase deployment, real Supabase role behavior, hosted Python workflows, screenshots, and team contribution evidence still need to be completed and recorded.

@@ -1,0 +1,11 @@
+test_duplicate_staff_appointment_slot_is_rejected (tests.test_clinic_sqlite.ClinicSQLiteTests.test_duplicate_staff_appointment_slot_is_rejected) ... ok
+test_foreign_key_and_check_constraints_reject_invalid_rows (tests.test_clinic_sqlite.ClinicSQLiteTests.test_foreign_key_and_check_constraints_reject_invalid_rows) ... ok
+test_multistep_transaction_rolls_back_as_a_unit (tests.test_clinic_sqlite.ClinicSQLiteTests.test_multistep_transaction_rolls_back_as_a_unit) ... ok
+test_python_appointment_payment_workflow (tests.test_clinic_sqlite.ClinicSQLiteTests.test_python_appointment_payment_workflow) ... ok
+test_python_patient_create_search_update (tests.test_clinic_sqlite.ClinicSQLiteTests.test_python_patient_create_search_update) ... ok
+test_seed_data_and_query_inventory (tests.test_clinic_sqlite.ClinicSQLiteTests.test_seed_data_and_query_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.058s
+
+OK

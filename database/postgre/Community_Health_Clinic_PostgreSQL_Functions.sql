@@ -70,3 +70,17 @@ BEGIN
     RETURN total_paid;
 END;
 $$;
+
+
+-- Function 4: record a payment and return its generated identifier.
+CREATE OR REPLACE FUNCTION record_payment(
+    p_visit_id INTEGER, p_date DATE, p_amount NUMERIC, p_method TEXT, p_status TEXT
+) RETURNS INTEGER LANGUAGE plpgsql AS $$
+DECLARE new_payment_id INTEGER;
+BEGIN
+    INSERT INTO payment(visit_id, payment_date, amount, payment_method, payment_status)
+    VALUES(p_visit_id, p_date, p_amount, p_method, p_status)
+    RETURNING payment_id INTO new_payment_id;
+    RETURN new_payment_id;
+END;
+$$;

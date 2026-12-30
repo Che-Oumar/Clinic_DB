@@ -1,0 +1,43 @@
+COMMUNITY HEALTH CLINIC DATABASE PROJECT
+STATUS AND REMAINING WORK
+
+____________________
+COMPLETED
+____________________
+
+- Project README updated with setup, database overview, roles, business rules, tests, and submission notes.
+- SQLite prototype and rebuild scripts are included.
+- PostgreSQL schema, sample data, functions, triggers, views, security policies, reports, and transaction scripts are included.
+- Data dictionary, ERD source, submission summary, and editable Word report draft are included in docs/.
+- Eighteen SQLite reports and eighteen PostgreSQL reports ran locally and were logged.
+- Six SQLite workflow/integrity tests and seventeen PostgreSQL smoke checks passed locally.
+- Local PostgreSQL rebuild was applied twice and validated.
+- Python workflows write operation summaries and errors to log files.
+- The six-person roster is recorded as lecturer-approved.
+
+____________________
+STILL REQUIRED
+____________________
+
+- Deploy the PostgreSQL rebuild to the team’s Supabase project and record the deployment date and tester.
+- Verify the deployed tables, keys, checks, views, functions, triggers, and RLS settings.
+- Test RLS with real Supabase accounts for a patient and contrasting staff roles; save genuine results.
+- Install the project requirements and run the PostgreSQL Python workflows against the approved hosted project.
+- Add real screenshots/results to the evidence spaces in the Word report, including query output, ERD/schema, transactions, Python workflows, and Supabase role checks.
+- Fill in actual team role assignments, dated contributions, rotation tasks, and the two integration reviews in docs/team_records.md.
+- Add Jahiem Dazzel’s student ID where required.
+- Complete and submit the team peer evaluations separately.
+- Complete the team demonstration plan and prepare individual questions/live tasks.
+- Replace remaining bracketed prompts in the report with the group’s verified information, deployment outcomes, and final summary.
+
+____________________
+EVIDENCE ALREADY RECORDED
+____________________
+
+- docs/sqlite_validation_log.txt
+- docs/postgresql_validation_log.txt
+- docs/query_execution_log.txt
+- docs/sqlite_application.log (workflow log; new runs may append/update it)
+- docs/application.log (created when PostgreSQL workflows run)
+
+Local PostgreSQL policy checks used a test JWT stub. They are not evidence of live Supabase deployment or real-account behavior.

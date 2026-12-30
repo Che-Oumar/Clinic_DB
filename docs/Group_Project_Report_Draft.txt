@@ -1,0 +1,119 @@
+COMMUNITY HEALTH CLINIC DATABASE PROJECT
+FINAL REPORT DRAFT - COMPLETE THE BRACKETED ITEMS BEFORE SUBMISSION
+
+Course: COMP3330 - Database Systems I
+Semester: 1-2026/2027
+Submission date: [ADD DATE]
+
+GROUP MEMBERS
+Aidan Francis - 500001289
+Joshua Langford - 500001773
+Melissa Knight - 500000537
+Che-Oumar Weston - 500001890
+Jahiem Dazzel - [ADD STUDENT ID]
+Trevern Lamontigne - 500002227
+
+Lecturer approval for the six-person team: Approved [ADD DATE OR REFERENCE IF AVAILABLE]
+
+ABSTRACT
+[Summarize the problem, system, implementation stages, results, and remaining limitations in 150-250 words.]
+
+1. PROBLEM, SCOPE AND USERS
+The Community Health Clinic needs linked information about patients, staff, appointments, visits, diagnoses, prescriptions, medicine inventory, and payments. The project uses a relational database to reduce duplicate data and support operational and management reporting. All records are fictional.
+
+Intended users: receptionists, doctors, nurses, pharmacists, and administrators/accounts staff.
+Modules and scope: [CONFIRM FINAL SCOPE AND OUT-OF-SCOPE ITEMS.]
+
+2. REQUIREMENTS AND BUSINESS RULES
+The system has ten relations: PATIENT, STAFF, APPOINTMENT, VISIT, DIAGNOSIS, VISIT_DIAGNOSIS, MEDICINE, PRESCRIPTION, PRESCRIPTION_ITEM, and PAYMENT.
+
+[Review and amend the 15 business rules in docs/submission_report.md. Add any lecturer-approved changes here.]
+
+3. ERD AND DATA DICTIONARY
+ERD source: docs/erd.md
+[Insert the rendered ERD image in the final report.]
+Data dictionary: [Insert or reference the approved column dictionary.]
+Functional dependencies: [List determinants and dependent attributes for each relation.]
+
+4. NORMALIZATION
+1NF: [Explain atomic attributes and row identifiers.]
+2NF: [Explain why non-key fields depend on the full key.]
+3NF / BCNF review: [Explain the removal of transitive dependencies and justify any retained dependencies.]
+Known design note: VISIT stores patient_id and staff_id as well as appointment_id. Explain how consistency with the referenced appointment is maintained or identify the limitation and proposed correction.
+
+5. IMPLEMENTATION
+SQLite prototype database: database/Community_Health_Clinic_Fictional_Database.db
+SQLite full rebuild: database/sqlite_rebuild_with_data.sql
+PostgreSQL consolidated rebuild: database/postgres_rebuild.sql
+Modular PostgreSQL build order:
+1. database/postgre/Community_Health_Clinic_PostgreSQL_Schema.sql
+2. database/postgre/Community_Health_Clinic_PostgreSQL_Data.sql
+3. database/postgre/Community_Health_Clinic_PostgreSQL_Functions.sql
+4. database/postgre/Community_Health_Clinic_PostgreSQL_Triggers.sql
+5. database/postgre/Community_Health_Clinic_PostgreSQL_Views.sql
+6. database/postgre/Community_Health_Clinic_Supabase_Security.sql
+
+Sample data counts in the local PostgreSQL validation: 1,154 total fictional rows. Confirm per-table counts after the final hosted deployment.
+Constraints: [Summarize PK, FK, UNIQUE, NOT NULL, DEFAULT, and CHECK controls.]
+
+6. SQL REPORTING AND DATABASE OBJECTS
+SQLite and PostgreSQL report scripts contain 18 business queries: six basic/intermediate, six join/aggregate, and six advanced.
+Query execution evidence: docs/query_execution_log.txt
+Views: [List the four final views and explain their value.]
+Functions: [List each function and its use.]
+Triggers: [Explain stock validation and stock deduction, with test evidence.]
+
+7. TRANSACTIONS
+Transaction A: prescription and medicine-stock workflow. Explain the savepoint/rollback behavior and attach evidence.
+Transaction B: appointment completion and payment entry. Explain commit behavior and attach evidence.
+Evidence file(s): [ADD TEST LOG OR SCREENSHOT REFERENCES.]
+
+8. PYTHON APPLICATION
+SQLite prototype: src/sqlite_app.py
+PostgreSQL/Supabase integration: src/clinic_app.py
+Describe patient create/search/update, appointment scheduling, visit/payment processing, and appointment reporting. Add actual output screenshots or log references: [ADD EVIDENCE.]
+
+9. SECURITY AND SUPABASE DEPLOYMENT
+Database access model: [Describe the patient self-read rule and staff role policies.]
+Supabase project reference (not a secret): [ADD]
+Deployment date and operator: [ADD]
+RLS test accounts/roles: [ADD SAFE ROLE LABELS, NEVER PASSWORDS OR TOKENS]
+Patient access test: [RESULT AND EVIDENCE]
+Contrasting staff role test: [RESULT AND EVIDENCE]
+Schema, view, function, and trigger verification: [RESULT AND EVIDENCE]
+Do not include database URLs, passwords, API keys, service-role keys, or private patient data.
+
+10. TEST PLAN AND RESULTS
+For every row below, add date, test data reference, actual result, pass/fail, and evidence filename.
+Foreign key check: passed in local PostgreSQL; see docs/postgresql_validation_log.txt. Additional required-field cases: [ADD GROUP RESULTS]
+Unique appointment-slot check: passed locally; see docs/postgresql_validation_log.txt.
+Staff role, appointment status, negative medicine price, and negative payment amount checks: passed locally; see docs/sqlite_validation_log.txt and docs/postgresql_validation_log.txt.
+Prescription stock decrement and insufficient-stock trigger checks: passed locally; see docs/postgresql_validation_log.txt.
+SQLite rollback and PostgreSQL commit/rollback checks: passed locally; see docs/sqlite_validation_log.txt and docs/postgresql_validation_log.txt.
+18 SQLite reports and 18 PostgreSQL reports: passed locally; see docs/query_execution_log.txt and docs/postgresql_validation_log.txt.
+Python SQLite create/search/update workflow: passed locally; see docs/sqlite_validation_log.txt.
+Python SQLite appointment/visit/payment workflow: passed locally; see docs/sqlite_validation_log.txt.
+Python PostgreSQL workflow: [RUN AFTER INSTALLING requirements.txt AGAINST PROJECT DATABASE]
+Local PostgreSQL RLS policy checks with a test auth.jwt() stub: passed; live Supabase role comparison and screenshots: [ADD AFTER CLOUD DEPLOYMENT].
+
+11. TEAMWORK AND CONTRIBUTIONS
+Use actual version history and dated task records from docs/team_records.md. Add each member's specific work and evidence. Include the two required integration review records and submit confidential peer evaluation separately.
+
+12. LIMITATIONS AND FUTURE WORK
+[Report items not deployed or verified, constraints of the fictional dataset, access-control limitations, and specific improvements. Do not claim tests or deployment that were not completed.]
+
+13. AI AND SOURCE DISCLOSURE
+AI tool and purpose: OpenAI Codex was used to help organize requirements and prepare code/documentation drafts.
+Representative prompts: [ADD OR SUMMARIZE THE PROMPTS USED BY YOUR TEAM.]
+Verification performed by group: [ADD ACTUAL REVIEW AND TEST EVIDENCE.]
+Sources/libraries/tutorials: [CITE the SQLite, PostgreSQL, Supabase, psycopg and any course materials actually used.]
+
+APPENDICES
+A. ERD image
+B. Data dictionary
+C. SQL query list and selected results
+D. Local and Supabase test evidence
+E. Contribution record and integration reviews
+F. Demonstration outline (15-18 minutes) and individual question/live-task preparation (5-8 minutes)
+
+END OF DRAFT

@@ -1,34 +1,19 @@
--- PostgreSQL Transaction
-
--- Transaction: Demonstrate safe medicine stock adjustment. The stock change is rolled back so the original data is preserved.
+-- Run against a disposable PostgreSQL database with the project schema and sample data.
+-- Transaction 1: create a prescription item then roll back both the row and stock decrement.
 BEGIN;
+INSERT INTO prescription(visit_id, staff_id, prescription_date, instructions)
+VALUES (1, 1, CURRENT_DATE, 'Transaction demonstration') RETURNING prescription_id;
+-- Use an unused prescription ID returned above when running the next statement.
+SAVEPOINT before_item;
+INSERT INTO prescription_item(prescription_id, medicine_id, dosage, duration_days, quantity)
+VALUES (128, 1, 'As directed', 1, 1);
+ROLLBACK TO SAVEPOINT before_item;
+ROLLBACK;
 
--- Create a savepoint before making changes
-SAVEPOINT before_stock_adjustment;
-
--- Temporarily increase the stock of medicine ID 1 by 5
-UPDATE medicine
-SET stock_quantity = stock_quantity + 5
-WHERE medicine_id = 1;
-
--- Check the updated stock quantity
-SELECT
-    medicine_id,
-    medicine_name,
-    stock_quantity
-FROM medicine
-WHERE medicine_id = 1;
-
--- Undo the temporary stock adjustment
-ROLLBACK TO SAVEPOINT before_stock_adjustment;
-
--- Confirm that the original stock quantity is restored
-SELECT
-    medicine_id,
-    medicine_name,
-    stock_quantity
-FROM medicine
-WHERE medicine_id = 1;
-
--- Complete the transaction
+-- Transaction 2: mark a booked visit complete and record its payment atomically.
+-- This changes sample data; run only once on a disposable copy.
+BEGIN;
+UPDATE appointment SET status='Completed' WHERE appointment_id=11;
+SELECT record_payment((SELECT visit_id FROM visit WHERE appointment_id=11),
+                      CURRENT_DATE, 25.00, 'Cash', 'Paid');
 COMMIT;

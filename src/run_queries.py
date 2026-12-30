@@ -3,9 +3,8 @@ import sqlite3
 from datetime import datetime
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = ROOT / "database" / "Disaster_Resources_DB.db"
-QUERIES_PATH = ROOT / "database" / "queries.sql"
-OBJECTS_PATH = ROOT / "database" / "implementation_objects.sql"
+DB_PATH = ROOT / "database" / "Community_Health_Clinic_Fictional_Database.db"
+QUERIES_PATH = ROOT / "database" / "Clinic_Management_Reports.sql"
 LOG_DIR = ROOT / "docs"
 LOG_PATH = LOG_DIR / "query_execution_log.txt"
 
@@ -69,7 +68,7 @@ def format_rows(cursor):
         columns[index].ljust(widths[index])
         for index in range(len(columns))
     )
-    divider = "-+-".join("-" * widths[index] for index in range(len(columns)))
+    divider = "_|_".join("_" * widths[index] for index in range(len(columns)))
     body = [
         " | ".join(
             row[index].ljust(widths[index])
@@ -84,7 +83,7 @@ def format_rows(cursor):
 
 
 def main():
-    for required_file in (DB_PATH, QUERIES_PATH, OBJECTS_PATH):
+    for required_file in (DB_PATH, QUERIES_PATH):
         if not required_file.exists():
             raise FileNotFoundError(f"Required file not found: {required_file}")
 
@@ -96,21 +95,14 @@ def main():
 
     try:
         with LOG_PATH.open("w", encoding="utf-8") as log:
-            log.write("DISASTER RELIEF MANAGEMENT SYSTEM\n")
+            log.write("COMMUNITY HEALTH CLINIC\n")
             log.write("SQL QUERY EXECUTION LOG\n")
             log.write(
                 f"Execution date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
             )
             log.write(f"Database: {DB_PATH}\n")
             log.write(f"SQL file: {QUERIES_PATH}\n")
-            log.write("=" * 90 + "\n\n")
-
-            # Install the views and triggers before running the SQL queries.
-            log.write("SETUP: Installing database views and triggers\n")
-            connection.executescript(
-                OBJECTS_PATH.read_text(encoding="utf-8")
-            )
-            log.write("Setup completed successfully.\n\n")
+            log.write("_" * 90 + "\n\n")
 
             sql_text = QUERIES_PATH.read_text(encoding="utf-8")
             statements = split_sql_file(sql_text)
@@ -123,9 +115,9 @@ def main():
                     else f"SQL Statement {number}"
                 )
 
-                log.write("=" * 90 + "\n")
+                log.write("_" * 90 + "\n")
                 log.write(f"STATEMENT {number}: {label}\n")
-                log.write("-" * 90 + "\n")
+                log.write("_" * 90 + "\n")
                 log.write("QUERY RUN:\n")
                 log.write(statement + "\n\n")
 
@@ -147,7 +139,7 @@ def main():
 
                 log.write("\n")
 
-            log.write("=" * 90 + "\n")
+            log.write("_" * 90 + "\n")
             log.write(
                 f"Execution finished: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
             )

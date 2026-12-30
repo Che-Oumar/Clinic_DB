@@ -1,0 +1,792 @@
+COMMUNITY HEALTH CLINIC
+SQL QUERY EXECUTION LOG
+Execution date: 2026-12-30 12:03:26
+Database: C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\database\Community_Health_Clinic_Fictional_Database.db
+SQL file: C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\database\Clinic_Management_Reports.sql
+__________________________________________________________________________________________
+
+__________________________________________________________________________________________
+STATEMENT 1: ============================================================ / REUSABLE REPORTING VIEWS (4) / ============================================================ / View 1: appointment schedule with patient and staff names
+__________________________________________________________________________________________
+QUERY RUN:
+CREATE VIEW IF NOT EXISTS vw_appointment_details AS
+SELECT a.appointment_id, a.appointment_date, a.appointment_time,
+       a.reason, a.status,
+       p.patient_id, p.first_name || ' ' || p.last_name AS patient_name,
+       s.staff_id, s.first_name || ' ' || s.last_name AS staff_name,
+       s.role AS staff_role
+FROM APPOINTMENT AS a
+JOIN PATIENT AS p ON p.patient_id = a.patient_id
+JOIN STAFF AS s ON s.staff_id = a.staff_id;
+
+Execution successful. Rows affected: -1
+
+__________________________________________________________________________________________
+STATEMENT 2: View 2: monthly visit volume
+__________________________________________________________________________________________
+QUERY RUN:
+CREATE VIEW IF NOT EXISTS vw_monthly_visit_summary AS
+SELECT strftime('%Y-%m', visit_date) AS visit_month,
+       COUNT(*) AS total_visits,
+       COUNT(DISTINCT patient_id) AS unique_patients
+FROM VISIT
+GROUP BY strftime('%Y-%m', visit_date);
+
+Execution successful. Rows affected: -1
+
+__________________________________________________________________________________________
+STATEMENT 3: View 3: diagnosis frequency across visits
+__________________________________________________________________________________________
+QUERY RUN:
+CREATE VIEW IF NOT EXISTS vw_diagnosis_frequency AS
+SELECT d.diagnosis_id, d.diagnosis_name, d.diagnosis_code,
+       COUNT(vd.visit_diagnosis_id) AS diagnosis_count
+FROM DIAGNOSIS AS d
+LEFT JOIN VISIT_DIAGNOSIS AS vd ON vd.diagnosis_id = d.diagnosis_id
+GROUP BY d.diagnosis_id, d.diagnosis_name, d.diagnosis_code;
+
+Execution successful. Rows affected: -1
+
+__________________________________________________________________________________________
+STATEMENT 4: View 4: medicine stock and value on hand
+__________________________________________________________________________________________
+QUERY RUN:
+CREATE VIEW IF NOT EXISTS vw_medicine_inventory AS
+SELECT medicine_id, medicine_name, category, unit_price, stock_quantity,
+       unit_price * stock_quantity AS inventory_value,
+       CASE WHEN stock_quantity = 0 THEN 'Out of stock'
+            WHEN stock_quantity <= 10 THEN 'Low stock'
+            ELSE 'In stock' END AS stock_status
+FROM MEDICINE;
+
+Execution successful. Rows affected: -1
+
+__________________________________________________________________________________________
+STATEMENT 5: ============================================================ / 6 BASIC / INTERMEDIATE REPORT QUERIES / ============================================================ / Q1. Patient directory
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT patient_id, first_name, last_name, date_of_birth, phone, email
+FROM PATIENT
+ORDER BY last_name, first_name;
+
+OUTPUT:
+patient_id | first_name | last_name | date_of_birth | phone           | email                 
+___________|____________|___________|_______________|_________________|_______________________
+27         | Chloe      | Baptiste  | 1964-10-02    | +1-268-555-2026 | patient27@example.test
+7          | Sofia      | Baptiste  | 1957-04-02    | +1-268-555-2006 | patient7@example.test 
+47         | Sofia      | Baptiste  | 1972-04-03    | +1-268-555-2046 | patient47@example.test
+16         | Benjamin   | Browne    | 1960-08-17    | +1-268-555-2015 | patient16@example.test
+56         | Benjamin   | Browne    | 1975-08-19    | +1-268-555-2055 | patient56@example.test
+36         | David      | Browne    | 1968-02-17    | +1-268-555-2035 | patient36@example.test
+31         | Maya       | Charles   | 1966-04-03    | +1-268-555-2030 | patient31@example.test
+11         | Olivia     | Charles   | 1958-10-02    | +1-268-555-2010 | patient11@example.test
+51         | Olivia     | Charles   | 1973-10-03    | +1-268-555-2050 | patient51@example.test
+30         | Aaron      | Clarke    | 1965-11-17    | +1-268-555-2029 | patient30@example.test
+10         | Mason      | Clarke    | 1958-05-18    | +1-268-555-2009 | patient10@example.test
+50         | Mason      | Clarke    | 1973-05-19    | +1-268-555-2049 | patient50@example.test
+5          | Isabella   | Daniel    | 1956-07-02    | +1-268-555-2004 | patient5@example.test 
+45         | Isabella   | Daniel    | 1971-07-04    | +1-268-555-2044 | patient45@example.test
+25         | Nia        | Daniel    | 1964-01-02    | +1-268-555-2024 | patient25@example.test
+2          | Noah       | Francis   | 1955-05-18    | +1-268-555-2001 | patient2@example.test 
+42         | Noah       | Francis   | 1970-05-19    | +1-268-555-2041 | patient42@example.test
+22         | Samuel     | Francis   | 1962-11-17    | +1-268-555-2021 | patient22@example.test
+14         | James      | George    | 1959-11-17    | +1-268-555-2013 | patient14@example.test
+54         | James      | George    | 1974-11-18    | +1-268-555-2053 | patient54@example.test
+34         | Thomas     | George    | 1967-05-19    | +1-268-555-2033 | patient34@example.test
+26         | Caleb      | Green     | 1964-05-18    | +1-268-555-2025 | patient26@example.test
+6          | Ethan      | Green     | 1956-11-16    | +1-268-555-2005 | patient6@example.test 
+46         | Ethan      | Green     | 1971-11-18    | +1-268-555-2045 | patient46@example.test
+23         | Lily       | James     | 1963-04-03    | +1-268-555-2022 | patient23@example.test
+3          | Mia        | James     | 1955-10-02    | +1-268-555-2002 | patient3@example.test 
+43         | Mia        | James     | 1970-10-03    | +1-268-555-2042 | patient43@example.test
+1          | Amara      | Joseph    | 1955-01-01    | +1-268-555-2000 | patient1@example.test 
+41         | Amara      | Joseph    | 1970-01-02    | +1-268-555-2040 | patient41@example.test
+21         | Zara       | Joseph    | 1962-07-03    | +1-268-555-2020 | patient21@example.test
+20         | Henry      | King      | 1962-02-16    | +1-268-555-2019 | patient20@example.test
+60         | Henry      | King      | 1977-02-17    | +1-268-555-2059 | patient60@example.test
+40         | Sarah      | King      | 1969-08-18    | +1-268-555-2039 | patient40@example.test
+24         | Alexander  | Lewis     | 1963-08-18    | +1-268-555-2023 | patient24@example.test
+4          | Liam       | Lewis     | 1956-02-16    | +1-268-555-2003 | patient4@example.test 
+44         | Liam       | Lewis     | 1971-02-17    | +1-268-555-2043 | patient44@example.test
+9          | Aaliyah    | Martin    | 1958-01-01    | +1-268-555-2008 | patient9@example.test 
+49         | Aaliyah    | Martin    | 1973-01-02    | +1-268-555-2048 | patient49@example.test
+29         | Leah       | Martin    | 1965-07-03    | +1-268-555-2028 | patient29@example.test
+19         | Grace      | Matthew   | 1961-10-02    | +1-268-555-2018 | patient19@example.test
+59         | Grace      | Matthew   | 1976-10-03    | +1-268-555-2058 | patient59@example.test
+39         | Jordan     | Matthew   | 1969-04-03    | +1-268-555-2038 | patient39@example.test
+18         | Daniel     | Peters    | 1961-05-18    | +1-268-555-2017 | patient18@example.test
+58         | Daniel     | Peters    | 1976-05-19    | +1-268-555-2057 | patient58@example.test
+38         | Emily      | Peters    | 1968-11-17    | +1-268-555-2037 | patient38@example.test
+17         | Ella       | Roberts   | 1961-01-01    | +1-268-555-2016 | patient17@example.test
+57         | Ella       | Roberts   | 1976-01-03    | +1-268-555-2056 | patient57@example.test
+37         | Kai        | Roberts   | 1968-07-03    | +1-268-555-2036 | patient37@example.test
+12         | Elijah     | Smith     | 1959-02-16    | +1-268-555-2011 | patient12@example.test
+52         | Elijah     | Smith     | 1974-02-17    | +1-268-555-2051 | patient52@example.test
+32         | Ryan       | Smith     | 1966-08-18    | +1-268-555-2031 | patient32@example.test
+13         | Charlotte  | Taylor    | 1959-07-03    | +1-268-555-2012 | patient13@example.test
+53         | Charlotte  | Taylor    | 1974-07-04    | +1-268-555-2052 | patient53@example.test
+33         | Jade       | Taylor    | 1967-01-02    | +1-268-555-2032 | patient33@example.test
+35         | Aria       | Thomas    | 1967-10-03    | +1-268-555-2034 | patient35@example.test
+15         | Harper     | Thomas    | 1960-04-02    | +1-268-555-2014 | patient15@example.test
+55         | Harper     | Thomas    | 1975-04-04    | +1-268-555-2054 | patient55@example.test
+8          | Lucas      | Williams  | 1957-08-17    | +1-268-555-2007 | patient8@example.test 
+48         | Lucas      | Williams  | 1972-08-18    | +1-268-555-2047 | patient48@example.test
+28         | Nathan     | Williams  | 1965-02-16    | +1-268-555-2027 | patient28@example.test
+
+Rows returned: 60
+
+__________________________________________________________________________________________
+STATEMENT 6: Q2. Appointment schedule for a chosen date range
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT appointment_id, appointment_date, appointment_time, patient_name,
+       staff_name, reason, status
+FROM vw_appointment_details
+WHERE appointment_date BETWEEN '2026-01-01' AND '2026-12-31'
+ORDER BY appointment_date, appointment_time;
+
+OUTPUT:
+No rows returned.
+
+__________________________________________________________________________________________
+STATEMENT 7: Q3. Upcoming appointments that are still scheduled
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT appointment_id, appointment_date, appointment_time, patient_name,
+       staff_name, reason
+FROM vw_appointment_details
+WHERE status = 'Scheduled'
+  AND appointment_date >= date('now')
+ORDER BY appointment_date, appointment_time;
+
+OUTPUT:
+No rows returned.
+
+__________________________________________________________________________________________
+STATEMENT 8: Q4. Staff directory by role
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT staff_id, first_name, last_name, role, phone, email
+FROM STAFF
+ORDER BY role, last_name, first_name;
+
+OUTPUT:
+staff_id | first_name | last_name | role         | phone           | email                      
+_________|____________|___________|______________|_________________|____________________________
+5        | Cameron    | James     | Doctor       | +1-268-555-3004 | staff5@clinic.example.test 
+1        | Avery      | Joseph    | Doctor       | +1-268-555-3000 | staff1@clinic.example.test 
+9        | Skyler     | King      | Doctor       | +1-268-555-3008 | staff9@clinic.example.test 
+2        | Morgan     | Browne    | Nurse        | +1-268-555-3001 | staff2@clinic.example.test 
+10       | Reese      | Charles   | Nurse        | +1-268-555-3009 | staff10@clinic.example.test
+6        | Drew       | Thomas    | Nurse        | +1-268-555-3005 | staff6@clinic.example.test 
+4        | Riley      | Francis   | Pharmacist   | +1-268-555-3003 | staff4@clinic.example.test 
+8        | Quinn      | Martin    | Pharmacist   | +1-268-555-3007 | staff8@clinic.example.test 
+3        | Taylor     | Clarke    | Receptionist | +1-268-555-3002 | staff3@clinic.example.test 
+7        | Casey      | Lewis     | Receptionist | +1-268-555-3006 | staff7@clinic.example.test 
+
+Rows returned: 10
+
+__________________________________________________________________________________________
+STATEMENT 9: Q5. Inventory requiring attention (threshold can be changed)
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT medicine_id, medicine_name, category, stock_quantity, stock_status
+FROM vw_medicine_inventory
+WHERE stock_quantity <= 10
+ORDER BY stock_quantity, medicine_name;
+
+OUTPUT:
+No rows returned.
+
+__________________________________________________________________________________________
+STATEMENT 10: Q6. Payments awaiting settlement
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT payment_id, visit_id, payment_date, amount, payment_method, payment_status
+FROM PAYMENT
+WHERE payment_status = 'Pending'
+ORDER BY payment_date, payment_id;
+
+OUTPUT:
+payment_id | visit_id | payment_date | amount | payment_method | payment_status
+___________|__________|______________|________|________________|_______________
+7          | 7        | 2025-01-07   | 127.5  | Card           | Pending       
+14         | 14       | 2025-01-14   | 115    | Insurance      | Pending       
+21         | 21       | 2025-01-21   | 102.5  | Cash           | Pending       
+28         | 28       | 2025-01-28   | 90     | Card           | Pending       
+35         | 35       | 2025-02-04   | 77.5   | Insurance      | Pending       
+42         | 42       | 2025-02-11   | 65     | Cash           | Pending       
+49         | 49       | 2025-02-18   | 52.5   | Card           | Pending       
+56         | 56       | 2025-02-25   | 40     | Insurance      | Pending       
+63         | 63       | 2025-03-04   | 127.5  | Cash           | Pending       
+70         | 70       | 2025-03-11   | 115    | Card           | Pending       
+77         | 77       | 2025-03-18   | 102.5  | Insurance      | Pending       
+84         | 84       | 2025-03-25   | 90     | Cash           | Pending       
+91         | 91       | 2025-04-01   | 77.5   | Card           | Pending       
+98         | 98       | 2025-04-08   | 65     | Insurance      | Pending       
+105        | 105      | 2025-04-15   | 52.5   | Cash           | Pending       
+112        | 112      | 2025-04-22   | 40     | Card           | Pending       
+119        | 119      | 2025-04-29   | 127.5  | Insurance      | Pending       
+126        | 126      | 2025-05-06   | 115    | Cash           | Pending       
+133        | 133      | 2025-05-13   | 102.5  | Card           | Pending       
+140        | 140      | 2025-05-20   | 90     | Insurance      | Pending       
+147        | 147      | 2025-05-27   | 77.5   | Cash           | Pending       
+154        | 154      | 2025-06-03   | 65     | Card           | Pending       
+161        | 161      | 2025-06-10   | 52.5   | Insurance      | Pending       
+168        | 168      | 2025-06-17   | 40     | Cash           | Pending       
+175        | 175      | 2025-06-24   | 127.5  | Card           | Pending       
+182        | 182      | 2025-07-01   | 115    | Insurance      | Pending       
+189        | 189      | 2025-07-08   | 102.5  | Cash           | Pending       
+
+Rows returned: 27
+
+__________________________________________________________________________________________
+STATEMENT 11: ============================================================ / 6 JOIN / AGGREGATE REPORT QUERIES / ============================================================ / Q7. Appointment volume and status by staff member
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT s.staff_id, s.first_name || ' ' || s.last_name AS staff_name,
+       s.role, COUNT(a.appointment_id) AS appointment_count,
+       SUM(CASE WHEN a.status = 'Completed' THEN 1 ELSE 0 END) AS completed,
+       SUM(CASE WHEN a.status = 'No-show' THEN 1 ELSE 0 END) AS no_shows
+FROM STAFF AS s
+LEFT JOIN APPOINTMENT AS a ON a.staff_id = s.staff_id
+GROUP BY s.staff_id, staff_name, s.role
+ORDER BY appointment_count DESC, staff_name;
+
+OUTPUT:
+staff_id | staff_name    | role         | appointment_count | completed | no_shows
+_________|_______________|______________|___________________|___________|_________
+1        | Avery Joseph  | Doctor       | 80                | 64        | 16      
+2        | Morgan Browne | Nurse        | 80                | 63        | 0       
+3        | Taylor Clarke | Receptionist | 80                | 63        | 0       
+5        | Cameron James | Doctor       | 0                 | 0         | 0       
+7        | Casey Lewis   | Receptionist | 0                 | 0         | 0       
+6        | Drew Thomas   | Nurse        | 0                 | 0         | 0       
+8        | Quinn Martin  | Pharmacist   | 0                 | 0         | 0       
+10       | Reese Charles | Nurse        | 0                 | 0         | 0       
+4        | Riley Francis | Pharmacist   | 0                 | 0         | 0       
+9        | Skyler King   | Doctor       | 0                 | 0         | 0       
+
+Rows returned: 10
+
+__________________________________________________________________________________________
+STATEMENT 12: Q8. Patient visit history
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT p.patient_id, p.first_name || ' ' || p.last_name AS patient_name,
+       v.visit_id, v.visit_date, s.first_name || ' ' || s.last_name AS clinician,
+       v.notes
+FROM PATIENT AS p
+JOIN VISIT AS v ON v.patient_id = p.patient_id
+JOIN STAFF AS s ON s.staff_id = v.staff_id
+ORDER BY p.last_name, p.first_name, v.visit_date DESC;
+
+OUTPUT:
+patient_id | patient_name     | visit_id | visit_date | clinician     | notes                                               
+___________|__________________|__________|____________|_______________|_____________________________________________________
+27         | Chloe Baptiste   | 159      | 2025-06-08 | Taylor Clarke | Fictional sample clinical note for database testing.
+27         | Chloe Baptiste   | 99       | 2025-04-09 | Taylor Clarke | Fictional sample clinical note for database testing.
+27         | Chloe Baptiste   | 39       | 2025-02-08 | Taylor Clarke | Fictional sample clinical note for database testing.
+47         | Sofia Baptiste   | 179      | 2025-06-28 | Morgan Browne | Fictional sample clinical note for database testing.
+7          | Sofia Baptiste   | 139      | 2025-05-19 | Avery Joseph  | Fictional sample clinical note for database testing.
+47         | Sofia Baptiste   | 119      | 2025-04-29 | Morgan Browne | Fictional sample clinical note for database testing.
+7          | Sofia Baptiste   | 79       | 2025-03-20 | Avery Joseph  | Fictional sample clinical note for database testing.
+47         | Sofia Baptiste   | 59       | 2025-02-28 | Morgan Browne | Fictional sample clinical note for database testing.
+7          | Sofia Baptiste   | 19       | 2025-01-19 | Avery Joseph  | Fictional sample clinical note for database testing.
+16         | Benjamin Browne  | 166      | 2025-06-15 | Avery Joseph  | Fictional sample clinical note for database testing.
+56         | Benjamin Browne  | 146      | 2025-05-26 | Morgan Browne | Fictional sample clinical note for database testing.
+16         | Benjamin Browne  | 106      | 2025-04-16 | Avery Joseph  | Fictional sample clinical note for database testing.
+56         | Benjamin Browne  | 86       | 2025-03-27 | Morgan Browne | Fictional sample clinical note for database testing.
+16         | Benjamin Browne  | 46       | 2025-02-15 | Avery Joseph  | Fictional sample clinical note for database testing.
+56         | Benjamin Browne  | 26       | 2025-01-26 | Morgan Browne | Fictional sample clinical note for database testing.
+36         | David Browne     | 186      | 2025-07-05 | Taylor Clarke | Fictional sample clinical note for database testing.
+36         | David Browne     | 126      | 2025-05-06 | Taylor Clarke | Fictional sample clinical note for database testing.
+36         | David Browne     | 66       | 2025-03-07 | Taylor Clarke | Fictional sample clinical note for database testing.
+36         | David Browne     | 6        | 2025-01-06 | Taylor Clarke | Fictional sample clinical note for database testing.
+31         | Maya Charles     | 151      | 2025-05-31 | Avery Joseph  | Fictional sample clinical note for database testing.
+31         | Maya Charles     | 91       | 2025-04-01 | Avery Joseph  | Fictional sample clinical note for database testing.
+31         | Maya Charles     | 31       | 2025-01-31 | Avery Joseph  | Fictional sample clinical note for database testing.
+51         | Olivia Charles   | 171      | 2025-06-20 | Taylor Clarke | Fictional sample clinical note for database testing.
+11         | Olivia Charles   | 131      | 2025-05-11 | Morgan Browne | Fictional sample clinical note for database testing.
+51         | Olivia Charles   | 111      | 2025-04-21 | Taylor Clarke | Fictional sample clinical note for database testing.
+11         | Olivia Charles   | 71       | 2025-03-12 | Morgan Browne | Fictional sample clinical note for database testing.
+51         | Olivia Charles   | 51       | 2025-02-20 | Taylor Clarke | Fictional sample clinical note for database testing.
+11         | Olivia Charles   | 11       | 2025-01-11 | Morgan Browne | Fictional sample clinical note for database testing.
+30         | Aaron Clarke     | 168      | 2025-06-17 | Taylor Clarke | Fictional sample clinical note for database testing.
+30         | Aaron Clarke     | 108      | 2025-04-18 | Taylor Clarke | Fictional sample clinical note for database testing.
+30         | Aaron Clarke     | 48       | 2025-02-17 | Taylor Clarke | Fictional sample clinical note for database testing.
+50         | Mason Clarke     | 188      | 2025-07-07 | Morgan Browne | Fictional sample clinical note for database testing.
+10         | Mason Clarke     | 148      | 2025-05-28 | Avery Joseph  | Fictional sample clinical note for database testing.
+50         | Mason Clarke     | 128      | 2025-05-08 | Morgan Browne | Fictional sample clinical note for database testing.
+10         | Mason Clarke     | 88       | 2025-03-29 | Avery Joseph  | Fictional sample clinical note for database testing.
+50         | Mason Clarke     | 68       | 2025-03-09 | Morgan Browne | Fictional sample clinical note for database testing.
+10         | Mason Clarke     | 28       | 2025-01-28 | Avery Joseph  | Fictional sample clinical note for database testing.
+50         | Mason Clarke     | 8        | 2025-01-08 | Morgan Browne | Fictional sample clinical note for database testing.
+5          | Isabella Daniel  | 173      | 2025-06-22 | Morgan Browne | Fictional sample clinical note for database testing.
+45         | Isabella Daniel  | 153      | 2025-06-02 | Taylor Clarke | Fictional sample clinical note for database testing.
+5          | Isabella Daniel  | 113      | 2025-04-23 | Morgan Browne | Fictional sample clinical note for database testing.
+45         | Isabella Daniel  | 93       | 2025-04-03 | Taylor Clarke | Fictional sample clinical note for database testing.
+5          | Isabella Daniel  | 53       | 2025-02-22 | Morgan Browne | Fictional sample clinical note for database testing.
+45         | Isabella Daniel  | 33       | 2025-02-02 | Taylor Clarke | Fictional sample clinical note for database testing.
+25         | Nia Daniel       | 133      | 2025-05-13 | Avery Joseph  | Fictional sample clinical note for database testing.
+25         | Nia Daniel       | 73       | 2025-03-14 | Avery Joseph  | Fictional sample clinical note for database testing.
+25         | Nia Daniel       | 13       | 2025-01-13 | Avery Joseph  | Fictional sample clinical note for database testing.
+2          | Noah Francis     | 164      | 2025-06-13 | Morgan Browne | Fictional sample clinical note for database testing.
+42         | Noah Francis     | 144      | 2025-05-24 | Taylor Clarke | Fictional sample clinical note for database testing.
+2          | Noah Francis     | 104      | 2025-04-14 | Morgan Browne | Fictional sample clinical note for database testing.
+42         | Noah Francis     | 84       | 2025-03-25 | Taylor Clarke | Fictional sample clinical note for database testing.
+2          | Noah Francis     | 44       | 2025-02-13 | Morgan Browne | Fictional sample clinical note for database testing.
+42         | Noah Francis     | 24       | 2025-01-24 | Taylor Clarke | Fictional sample clinical note for database testing.
+22         | Samuel Francis   | 184      | 2025-07-03 | Avery Joseph  | Fictional sample clinical note for database testing.
+22         | Samuel Francis   | 124      | 2025-05-04 | Avery Joseph  | Fictional sample clinical note for database testing.
+22         | Samuel Francis   | 64       | 2025-03-05 | Avery Joseph  | Fictional sample clinical note for database testing.
+22         | Samuel Francis   | 4        | 2025-01-04 | Avery Joseph  | Fictional sample clinical note for database testing.
+54         | James George     | 180      | 2025-06-29 | Taylor Clarke | Fictional sample clinical note for database testing.
+14         | James George     | 140      | 2025-05-20 | Morgan Browne | Fictional sample clinical note for database testing.
+54         | James George     | 120      | 2025-04-30 | Taylor Clarke | Fictional sample clinical note for database testing.
+14         | James George     | 80       | 2025-03-21 | Morgan Browne | Fictional sample clinical note for database testing.
+54         | James George     | 60       | 2025-03-01 | Taylor Clarke | Fictional sample clinical note for database testing.
+14         | James George     | 20       | 2025-01-20 | Morgan Browne | Fictional sample clinical note for database testing.
+34         | Thomas George    | 160      | 2025-06-09 | Avery Joseph  | Fictional sample clinical note for database testing.
+34         | Thomas George    | 100      | 2025-04-10 | Avery Joseph  | Fictional sample clinical note for database testing.
+34         | Thomas George    | 40       | 2025-02-09 | Avery Joseph  | Fictional sample clinical note for database testing.
+26         | Caleb Green      | 176      | 2025-06-25 | Morgan Browne | Fictional sample clinical note for database testing.
+26         | Caleb Green      | 116      | 2025-04-26 | Morgan Browne | Fictional sample clinical note for database testing.
+26         | Caleb Green      | 56       | 2025-02-25 | Morgan Browne | Fictional sample clinical note for database testing.
+6          | Ethan Green      | 156      | 2025-06-05 | Taylor Clarke | Fictional sample clinical note for database testing.
+46         | Ethan Green      | 136      | 2025-05-16 | Avery Joseph  | Fictional sample clinical note for database testing.
+6          | Ethan Green      | 96       | 2025-04-06 | Taylor Clarke | Fictional sample clinical note for database testing.
+46         | Ethan Green      | 76       | 2025-03-17 | Avery Joseph  | Fictional sample clinical note for database testing.
+6          | Ethan Green      | 36       | 2025-02-05 | Taylor Clarke | Fictional sample clinical note for database testing.
+46         | Ethan Green      | 16       | 2025-01-16 | Avery Joseph  | Fictional sample clinical note for database testing.
+23         | Lily James       | 167      | 2025-06-16 | Morgan Browne | Fictional sample clinical note for database testing.
+23         | Lily James       | 107      | 2025-04-17 | Morgan Browne | Fictional sample clinical note for database testing.
+23         | Lily James       | 47       | 2025-02-16 | Morgan Browne | Fictional sample clinical note for database testing.
+43         | Mia James        | 187      | 2025-07-06 | Avery Joseph  | Fictional sample clinical note for database testing.
+3          | Mia James        | 147      | 2025-05-27 | Taylor Clarke | Fictional sample clinical note for database testing.
+43         | Mia James        | 127      | 2025-05-07 | Avery Joseph  | Fictional sample clinical note for database testing.
+3          | Mia James        | 87       | 2025-03-28 | Taylor Clarke | Fictional sample clinical note for database testing.
+43         | Mia James        | 67       | 2025-03-08 | Avery Joseph  | Fictional sample clinical note for database testing.
+3          | Mia James        | 27       | 2025-01-27 | Taylor Clarke | Fictional sample clinical note for database testing.
+43         | Mia James        | 7        | 2025-01-07 | Avery Joseph  | Fictional sample clinical note for database testing.
+1          | Amara Joseph     | 181      | 2025-06-30 | Avery Joseph  | Fictional sample clinical note for database testing.
+41         | Amara Joseph     | 161      | 2025-06-10 | Morgan Browne | Fictional sample clinical note for database testing.
+1          | Amara Joseph     | 121      | 2025-05-01 | Avery Joseph  | Fictional sample clinical note for database testing.
+41         | Amara Joseph     | 101      | 2025-04-11 | Morgan Browne | Fictional sample clinical note for database testing.
+1          | Amara Joseph     | 61       | 2025-03-02 | Avery Joseph  | Fictional sample clinical note for database testing.
+41         | Amara Joseph     | 41       | 2025-02-10 | Morgan Browne | Fictional sample clinical note for database testing.
+1          | Amara Joseph     | 1        | 2025-01-01 | Avery Joseph  | Fictional sample clinical note for database testing.
+21         | Zara Joseph      | 141      | 2025-05-21 | Taylor Clarke | Fictional sample clinical note for database testing.
+21         | Zara Joseph      | 81       | 2025-03-22 | Taylor Clarke | Fictional sample clinical note for database testing.
+21         | Zara Joseph      | 21       | 2025-01-21 | Taylor Clarke | Fictional sample clinical note for database testing.
+20         | Henry King       | 158      | 2025-06-07 | Morgan Browne | Fictional sample clinical note for database testing.
+60         | Henry King       | 138      | 2025-05-18 | Taylor Clarke | Fictional sample clinical note for database testing.
+20         | Henry King       | 98       | 2025-04-08 | Morgan Browne | Fictional sample clinical note for database testing.
+60         | Henry King       | 78       | 2025-03-19 | Taylor Clarke | Fictional sample clinical note for database testing.
+20         | Henry King       | 38       | 2025-02-07 | Morgan Browne | Fictional sample clinical note for database testing.
+60         | Henry King       | 18       | 2025-01-18 | Taylor Clarke | Fictional sample clinical note for database testing.
+40         | Sarah King       | 178      | 2025-06-27 | Avery Joseph  | Fictional sample clinical note for database testing.
+40         | Sarah King       | 118      | 2025-04-28 | Avery Joseph  | Fictional sample clinical note for database testing.
+40         | Sarah King       | 58       | 2025-02-27 | Avery Joseph  | Fictional sample clinical note for database testing.
+24         | Alexander Lewis  | 150      | 2025-05-30 | Taylor Clarke | Fictional sample clinical note for database testing.
+24         | Alexander Lewis  | 90       | 2025-03-31 | Taylor Clarke | Fictional sample clinical note for database testing.
+24         | Alexander Lewis  | 30       | 2025-01-30 | Taylor Clarke | Fictional sample clinical note for database testing.
+4          | Liam Lewis       | 190      | 2025-07-09 | Avery Joseph  | Fictional sample clinical note for database testing.
+44         | Liam Lewis       | 170      | 2025-06-19 | Morgan Browne | Fictional sample clinical note for database testing.
+4          | Liam Lewis       | 130      | 2025-05-10 | Avery Joseph  | Fictional sample clinical note for database testing.
+44         | Liam Lewis       | 110      | 2025-04-20 | Morgan Browne | Fictional sample clinical note for database testing.
+4          | Liam Lewis       | 70       | 2025-03-11 | Avery Joseph  | Fictional sample clinical note for database testing.
+44         | Liam Lewis       | 50       | 2025-02-19 | Morgan Browne | Fictional sample clinical note for database testing.
+4          | Liam Lewis       | 10       | 2025-01-10 | Avery Joseph  | Fictional sample clinical note for database testing.
+9          | Aaliyah Martin   | 165      | 2025-06-14 | Taylor Clarke | Fictional sample clinical note for database testing.
+49         | Aaliyah Martin   | 145      | 2025-05-25 | Avery Joseph  | Fictional sample clinical note for database testing.
+9          | Aaliyah Martin   | 105      | 2025-04-15 | Taylor Clarke | Fictional sample clinical note for database testing.
+49         | Aaliyah Martin   | 85       | 2025-03-26 | Avery Joseph  | Fictional sample clinical note for database testing.
+9          | Aaliyah Martin   | 45       | 2025-02-14 | Taylor Clarke | Fictional sample clinical note for database testing.
+49         | Aaliyah Martin   | 25       | 2025-01-25 | Avery Joseph  | Fictional sample clinical note for database testing.
+29         | Leah Martin      | 185      | 2025-07-04 | Morgan Browne | Fictional sample clinical note for database testing.
+29         | Leah Martin      | 125      | 2025-05-05 | Morgan Browne | Fictional sample clinical note for database testing.
+29         | Leah Martin      | 65       | 2025-03-06 | Morgan Browne | Fictional sample clinical note for database testing.
+29         | Leah Martin      | 5        | 2025-01-05 | Morgan Browne | Fictional sample clinical note for database testing.
+19         | Grace Matthew    | 175      | 2025-06-24 | Avery Joseph  | Fictional sample clinical note for database testing.
+59         | Grace Matthew    | 155      | 2025-06-04 | Morgan Browne | Fictional sample clinical note for database testing.
+19         | Grace Matthew    | 115      | 2025-04-25 | Avery Joseph  | Fictional sample clinical note for database testing.
+59         | Grace Matthew    | 95       | 2025-04-05 | Morgan Browne | Fictional sample clinical note for database testing.
+19         | Grace Matthew    | 55       | 2025-02-24 | Avery Joseph  | Fictional sample clinical note for database testing.
+59         | Grace Matthew    | 35       | 2025-02-04 | Morgan Browne | Fictional sample clinical note for database testing.
+39         | Jordan Matthew   | 135      | 2025-05-15 | Taylor Clarke | Fictional sample clinical note for database testing.
+39         | Jordan Matthew   | 75       | 2025-03-16 | Taylor Clarke | Fictional sample clinical note for database testing.
+39         | Jordan Matthew   | 15       | 2025-01-15 | Taylor Clarke | Fictional sample clinical note for database testing.
+58         | Daniel Peters    | 172      | 2025-06-21 | Avery Joseph  | Fictional sample clinical note for database testing.
+18         | Daniel Peters    | 132      | 2025-05-12 | Taylor Clarke | Fictional sample clinical note for database testing.
+58         | Daniel Peters    | 112      | 2025-04-22 | Avery Joseph  | Fictional sample clinical note for database testing.
+18         | Daniel Peters    | 72       | 2025-03-13 | Taylor Clarke | Fictional sample clinical note for database testing.
+58         | Daniel Peters    | 52       | 2025-02-21 | Avery Joseph  | Fictional sample clinical note for database testing.
+18         | Daniel Peters    | 12       | 2025-01-12 | Taylor Clarke | Fictional sample clinical note for database testing.
+38         | Emily Peters     | 152      | 2025-06-01 | Morgan Browne | Fictional sample clinical note for database testing.
+38         | Emily Peters     | 92       | 2025-04-02 | Morgan Browne | Fictional sample clinical note for database testing.
+38         | Emily Peters     | 32       | 2025-02-01 | Morgan Browne | Fictional sample clinical note for database testing.
+57         | Ella Roberts     | 189      | 2025-07-08 | Taylor Clarke | Fictional sample clinical note for database testing.
+17         | Ella Roberts     | 149      | 2025-05-29 | Morgan Browne | Fictional sample clinical note for database testing.
+57         | Ella Roberts     | 129      | 2025-05-09 | Taylor Clarke | Fictional sample clinical note for database testing.
+17         | Ella Roberts     | 89       | 2025-03-30 | Morgan Browne | Fictional sample clinical note for database testing.
+57         | Ella Roberts     | 69       | 2025-03-10 | Taylor Clarke | Fictional sample clinical note for database testing.
+17         | Ella Roberts     | 29       | 2025-01-29 | Morgan Browne | Fictional sample clinical note for database testing.
+57         | Ella Roberts     | 9        | 2025-01-09 | Taylor Clarke | Fictional sample clinical note for database testing.
+37         | Kai Roberts      | 169      | 2025-06-18 | Avery Joseph  | Fictional sample clinical note for database testing.
+37         | Kai Roberts      | 109      | 2025-04-19 | Avery Joseph  | Fictional sample clinical note for database testing.
+37         | Kai Roberts      | 49       | 2025-02-18 | Avery Joseph  | Fictional sample clinical note for database testing.
+12         | Elijah Smith     | 174      | 2025-06-23 | Taylor Clarke | Fictional sample clinical note for database testing.
+52         | Elijah Smith     | 154      | 2025-06-03 | Avery Joseph  | Fictional sample clinical note for database testing.
+12         | Elijah Smith     | 114      | 2025-04-24 | Taylor Clarke | Fictional sample clinical note for database testing.
+52         | Elijah Smith     | 94       | 2025-04-04 | Avery Joseph  | Fictional sample clinical note for database testing.
+12         | Elijah Smith     | 54       | 2025-02-23 | Taylor Clarke | Fictional sample clinical note for database testing.
+52         | Elijah Smith     | 34       | 2025-02-03 | Avery Joseph  | Fictional sample clinical note for database testing.
+32         | Ryan Smith       | 134      | 2025-05-14 | Morgan Browne | Fictional sample clinical note for database testing.
+32         | Ryan Smith       | 74       | 2025-03-15 | Morgan Browne | Fictional sample clinical note for database testing.
+32         | Ryan Smith       | 14       | 2025-01-14 | Morgan Browne | Fictional sample clinical note for database testing.
+13         | Charlotte Taylor | 157      | 2025-06-06 | Avery Joseph  | Fictional sample clinical note for database testing.
+53         | Charlotte Taylor | 137      | 2025-05-17 | Morgan Browne | Fictional sample clinical note for database testing.
+13         | Charlotte Taylor | 97       | 2025-04-07 | Avery Joseph  | Fictional sample clinical note for database testing.
+53         | Charlotte Taylor | 77       | 2025-03-18 | Morgan Browne | Fictional sample clinical note for database testing.
+13         | Charlotte Taylor | 37       | 2025-02-06 | Avery Joseph  | Fictional sample clinical note for database testing.
+53         | Charlotte Taylor | 17       | 2025-01-17 | Morgan Browne | Fictional sample clinical note for database testing.
+33         | Jade Taylor      | 177      | 2025-06-26 | Taylor Clarke | Fictional sample clinical note for database testing.
+33         | Jade Taylor      | 117      | 2025-04-27 | Taylor Clarke | Fictional sample clinical note for database testing.
+33         | Jade Taylor      | 57       | 2025-02-26 | Taylor Clarke | Fictional sample clinical note for database testing.
+35         | Aria Thomas      | 143      | 2025-05-23 | Morgan Browne | Fictional sample clinical note for database testing.
+35         | Aria Thomas      | 83       | 2025-03-24 | Morgan Browne | Fictional sample clinical note for database testing.
+35         | Aria Thomas      | 23       | 2025-01-23 | Morgan Browne | Fictional sample clinical note for database testing.
+15         | Harper Thomas    | 183      | 2025-07-02 | Taylor Clarke | Fictional sample clinical note for database testing.
+55         | Harper Thomas    | 163      | 2025-06-12 | Avery Joseph  | Fictional sample clinical note for database testing.
+15         | Harper Thomas    | 123      | 2025-05-03 | Taylor Clarke | Fictional sample clinical note for database testing.
+55         | Harper Thomas    | 103      | 2025-04-13 | Avery Joseph  | Fictional sample clinical note for database testing.
+15         | Harper Thomas    | 63       | 2025-03-04 | Taylor Clarke | Fictional sample clinical note for database testing.
+55         | Harper Thomas    | 43       | 2025-02-12 | Avery Joseph  | Fictional sample clinical note for database testing.
+15         | Harper Thomas    | 3        | 2025-01-03 | Taylor Clarke | Fictional sample clinical note for database testing.
+8          | Lucas Williams   | 182      | 2025-07-01 | Morgan Browne | Fictional sample clinical note for database testing.
+48         | Lucas Williams   | 162      | 2025-06-11 | Taylor Clarke | Fictional sample clinical note for database testing.
+8          | Lucas Williams   | 122      | 2025-05-02 | Morgan Browne | Fictional sample clinical note for database testing.
+48         | Lucas Williams   | 102      | 2025-04-12 | Taylor Clarke | Fictional sample clinical note for database testing.
+8          | Lucas Williams   | 62       | 2025-03-03 | Morgan Browne | Fictional sample clinical note for database testing.
+48         | Lucas Williams   | 42       | 2025-02-11 | Taylor Clarke | Fictional sample clinical note for database testing.
+8          | Lucas Williams   | 2        | 2025-01-02 | Morgan Browne | Fictional sample clinical note for database testing.
+28         | Nathan Williams  | 142      | 2025-05-22 | Avery Joseph  | Fictional sample clinical note for database testing.
+28         | Nathan Williams  | 82       | 2025-03-23 | Avery Joseph  | Fictional sample clinical note for database testing.
+28         | Nathan Williams  | 22       | 2025-01-22 | Avery Joseph  | Fictional sample clinical note for database testing.
+
+Rows returned: 190
+
+__________________________________________________________________________________________
+STATEMENT 13: Q9. Most frequent diagnoses
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT diagnosis_name, diagnosis_code, diagnosis_count
+FROM vw_diagnosis_frequency
+ORDER BY diagnosis_count DESC, diagnosis_name
+LIMIT 10;
+
+OUTPUT:
+diagnosis_name       | diagnosis_code | diagnosis_count
+_____________________|________________|________________
+Asthma               | J45.909        | 19             
+Back pain            | M54.9          | 19             
+Common cold          | J00            | 19             
+Dermatitis           | L30.9          | 19             
+Gastroenteritis      | K52.9          | 19             
+Hypertension         | I10            | 19             
+Migraine             | G43.9          | 19             
+Routine health check | Z00.00         | 19             
+Seasonal allergies   | J30.2          | 19             
+Type 2 diabetes      | E11.9          | 19             
+
+Rows returned: 10
+
+__________________________________________________________________________________________
+STATEMENT 14: Q10. Monthly payment totals by payment status
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT strftime('%Y-%m', payment_date) AS payment_month,
+       payment_status, SUM(amount) AS amount_total,
+       COUNT(*) AS payment_count
+FROM PAYMENT
+GROUP BY strftime('%Y-%m', payment_date), payment_status
+ORDER BY payment_month, payment_status;
+
+OUTPUT:
+payment_month | payment_status | amount_total | payment_count
+______________|________________|______________|______________
+2025-01       | Paid           | 2205.0       | 27           
+2025-01       | Pending        | 435.0        | 4            
+2025-02       | Paid           | 2010.0       | 24           
+2025-02       | Pending        | 235.0        | 4            
+2025-03       | Paid           | 2167.5       | 27           
+2025-03       | Pending        | 435.0        | 4            
+2025-04       | Paid           | 2200.0       | 25           
+2025-04       | Pending        | 362.5        | 5            
+2025-05       | Paid           | 2255.0       | 27           
+2025-05       | Pending        | 385.0        | 4            
+2025-06       | Paid           | 2152.5       | 26           
+2025-06       | Pending        | 285.0        | 4            
+2025-07       | Paid           | 567.5        | 7            
+2025-07       | Pending        | 217.5        | 2            
+
+Rows returned: 14
+
+__________________________________________________________________________________________
+STATEMENT 15: Q11. Revenue collected by payment method (Paid only)
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT payment_method, SUM(amount) AS collected_amount,
+       COUNT(*) AS number_of_payments
+FROM PAYMENT
+WHERE payment_status = 'Paid'
+GROUP BY payment_method
+ORDER BY collected_amount DESC;
+
+OUTPUT:
+payment_method | collected_amount | number_of_payments
+_______________|__________________|___________________
+Card           | 4562.5           | 55                
+Cash           | 4547.5           | 54                
+Insurance      | 4447.5           | 54                
+
+Rows returned: 3
+
+__________________________________________________________________________________________
+STATEMENT 16: Q12. Most prescribed medicines
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT m.medicine_id, m.medicine_name, m.category,
+       COUNT(pi.prescription_item_id) AS prescription_lines,
+       SUM(pi.quantity) AS units_prescribed
+FROM MEDICINE AS m
+JOIN PRESCRIPTION_ITEM AS pi ON pi.medicine_id = m.medicine_id
+GROUP BY m.medicine_id, m.medicine_name, m.category
+ORDER BY units_prescribed DESC, m.medicine_name;
+
+OUTPUT:
+medicine_id | medicine_name          | category          | prescription_lines | units_prescribed
+____________|________________________|___________________|____________________|_________________
+2           | Amoxicillin            | Antibiotic        | 13                 | 26              
+8           | Loratadine             | Antihistamine     | 13                 | 26              
+6           | Omeprazole             | Gastrointestinal  | 13                 | 26              
+4           | Ibuprofen              | Anti-inflammatory | 12                 | 24              
+10          | Topical Antiseptic     | Antiseptic        | 12                 | 24              
+3           | Cetirizine             | Antihistamine     | 13                 | 13              
+9           | Oral Rehydration Salts | Rehydration       | 13                 | 13              
+1           | Paracetamol            | Pain relief       | 13                 | 13              
+5           | Salbutamol             | Respiratory       | 13                 | 13              
+7           | Metformin              | Diabetes care     | 12                 | 12              
+
+Rows returned: 10
+
+__________________________________________________________________________________________
+STATEMENT 17: ============================================================ / 6 ADVANCED REPORT QUERIES / At least Q13-Q16 use CTEs or window functions as requested by the guidance. / ============================================================ / Q13. Rank staff by completed visits using a window function
+__________________________________________________________________________________________
+QUERY RUN:
+WITH staff_visits AS (
+    SELECT s.staff_id, s.first_name || ' ' || s.last_name AS staff_name,
+           s.role, COUNT(v.visit_id) AS completed_visits
+    FROM STAFF AS s
+    LEFT JOIN VISIT AS v ON v.staff_id = s.staff_id
+    GROUP BY s.staff_id, staff_name, s.role
+)
+SELECT staff_id, staff_name, role, completed_visits,
+       RANK() OVER (ORDER BY completed_visits DESC) AS workload_rank
+FROM staff_visits
+ORDER BY workload_rank, staff_name;
+
+OUTPUT:
+staff_id | staff_name    | role         | completed_visits | workload_rank
+_________|_______________|______________|__________________|______________
+1        | Avery Joseph  | Doctor       | 64               | 1            
+2        | Morgan Browne | Nurse        | 63               | 2            
+3        | Taylor Clarke | Receptionist | 63               | 2            
+5        | Cameron James | Doctor       | 0                | 4            
+7        | Casey Lewis   | Receptionist | 0                | 4            
+6        | Drew Thomas   | Nurse        | 0                | 4            
+8        | Quinn Martin  | Pharmacist   | 0                | 4            
+10       | Reese Charles | Nurse        | 0                | 4            
+4        | Riley Francis | Pharmacist   | 0                | 4            
+9        | Skyler King   | Doctor       | 0                | 4            
+
+Rows returned: 10
+
+__________________________________________________________________________________________
+STATEMENT 18: Q14. Patients with no recorded visits (correlated NOT EXISTS)
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT p.patient_id, p.first_name, p.last_name, p.phone, p.email
+FROM PATIENT AS p
+WHERE NOT EXISTS (
+    SELECT 1 FROM VISIT AS v WHERE v.patient_id = p.patient_id
+)
+ORDER BY p.last_name, p.first_name;
+
+OUTPUT:
+No rows returned.
+
+__________________________________________________________________________________________
+STATEMENT 19: Q15. Appointment no-show rate by staff member
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT s.staff_id, s.first_name || ' ' || s.last_name AS staff_name,
+       COUNT(a.appointment_id) AS total_appointments,
+       SUM(CASE WHEN a.status = 'No-show' THEN 1 ELSE 0 END) AS no_show_count,
+       ROUND(100.0 * SUM(CASE WHEN a.status = 'No-show' THEN 1 ELSE 0 END)
+             / NULLIF(COUNT(a.appointment_id), 0), 2) AS no_show_percent
+FROM STAFF AS s
+LEFT JOIN APPOINTMENT AS a ON a.staff_id = s.staff_id
+GROUP BY s.staff_id, staff_name
+ORDER BY no_show_percent DESC, total_appointments DESC;
+
+OUTPUT:
+staff_id | staff_name    | total_appointments | no_show_count | no_show_percent
+_________|_______________|____________________|_______________|________________
+1        | Avery Joseph  | 80                 | 16            | 20.0           
+2        | Morgan Browne | 80                 | 0             | 0.0            
+3        | Taylor Clarke | 80                 | 0             | 0.0            
+4        | Riley Francis | 0                  | 0             | NULL           
+5        | Cameron James | 0                  | 0             | NULL           
+6        | Drew Thomas   | 0                  | 0             | NULL           
+7        | Casey Lewis   | 0                  | 0             | NULL           
+8        | Quinn Martin  | 0                  | 0             | NULL           
+9        | Skyler King   | 0                  | 0             | NULL           
+10       | Reese Charles | 0                  | 0             | NULL           
+
+Rows returned: 10
+
+__________________________________________________________________________________________
+STATEMENT 20: Q16. Monthly paid revenue and month-over-month change
+__________________________________________________________________________________________
+QUERY RUN:
+WITH monthly_paid AS (
+    SELECT strftime('%Y-%m', payment_date) AS payment_month,
+           SUM(amount) AS paid_revenue
+    FROM PAYMENT
+    WHERE payment_status = 'Paid'
+    GROUP BY strftime('%Y-%m', payment_date)
+)
+SELECT payment_month, paid_revenue,
+       LAG(paid_revenue) OVER (ORDER BY payment_month) AS prior_month_revenue,
+       paid_revenue - LAG(paid_revenue) OVER (ORDER BY payment_month) AS change_from_prior_month
+FROM monthly_paid
+ORDER BY payment_month;
+
+OUTPUT:
+payment_month | paid_revenue | prior_month_revenue | change_from_prior_month
+______________|______________|_____________________|________________________
+2025-01       | 2205.0       | NULL                | NULL                   
+2025-02       | 2010.0       | 2205.0              | -195.0                 
+2025-03       | 2167.5       | 2010.0              | 157.5                  
+2025-04       | 2200.0       | 2167.5              | 32.5                   
+2025-05       | 2255.0       | 2200.0              | 55.0                   
+2025-06       | 2152.5       | 2255.0              | -102.5                 
+2025-07       | 567.5        | 2152.5              | -1585.0                
+
+Rows returned: 7
+
+__________________________________________________________________________________________
+STATEMENT 21: Q17. Latest visit for each patient (window function)
+__________________________________________________________________________________________
+QUERY RUN:
+WITH ranked_visits AS (
+    SELECT v.visit_id, v.patient_id, v.visit_date, v.staff_id, v.notes,
+           ROW_NUMBER() OVER (
+               PARTITION BY v.patient_id ORDER BY v.visit_date DESC, v.visit_id DESC
+           ) AS visit_rank
+    FROM VISIT AS v
+)
+SELECT p.patient_id, p.first_name || ' ' || p.last_name AS patient_name,
+       rv.visit_id, rv.visit_date,
+       s.first_name || ' ' || s.last_name AS clinician, rv.notes
+FROM ranked_visits AS rv
+JOIN PATIENT AS p ON p.patient_id = rv.patient_id
+JOIN STAFF AS s ON s.staff_id = rv.staff_id
+WHERE rv.visit_rank = 1
+ORDER BY rv.visit_date DESC;
+
+OUTPUT:
+patient_id | patient_name     | visit_id | visit_date | clinician     | notes                                               
+___________|__________________|__________|____________|_______________|_____________________________________________________
+4          | Liam Lewis       | 190      | 2025-07-09 | Avery Joseph  | Fictional sample clinical note for database testing.
+57         | Ella Roberts     | 189      | 2025-07-08 | Taylor Clarke | Fictional sample clinical note for database testing.
+50         | Mason Clarke     | 188      | 2025-07-07 | Morgan Browne | Fictional sample clinical note for database testing.
+43         | Mia James        | 187      | 2025-07-06 | Avery Joseph  | Fictional sample clinical note for database testing.
+36         | David Browne     | 186      | 2025-07-05 | Taylor Clarke | Fictional sample clinical note for database testing.
+29         | Leah Martin      | 185      | 2025-07-04 | Morgan Browne | Fictional sample clinical note for database testing.
+22         | Samuel Francis   | 184      | 2025-07-03 | Avery Joseph  | Fictional sample clinical note for database testing.
+15         | Harper Thomas    | 183      | 2025-07-02 | Taylor Clarke | Fictional sample clinical note for database testing.
+8          | Lucas Williams   | 182      | 2025-07-01 | Morgan Browne | Fictional sample clinical note for database testing.
+1          | Amara Joseph     | 181      | 2025-06-30 | Avery Joseph  | Fictional sample clinical note for database testing.
+54         | James George     | 180      | 2025-06-29 | Taylor Clarke | Fictional sample clinical note for database testing.
+47         | Sofia Baptiste   | 179      | 2025-06-28 | Morgan Browne | Fictional sample clinical note for database testing.
+40         | Sarah King       | 178      | 2025-06-27 | Avery Joseph  | Fictional sample clinical note for database testing.
+33         | Jade Taylor      | 177      | 2025-06-26 | Taylor Clarke | Fictional sample clinical note for database testing.
+26         | Caleb Green      | 176      | 2025-06-25 | Morgan Browne | Fictional sample clinical note for database testing.
+19         | Grace Matthew    | 175      | 2025-06-24 | Avery Joseph  | Fictional sample clinical note for database testing.
+12         | Elijah Smith     | 174      | 2025-06-23 | Taylor Clarke | Fictional sample clinical note for database testing.
+5          | Isabella Daniel  | 173      | 2025-06-22 | Morgan Browne | Fictional sample clinical note for database testing.
+58         | Daniel Peters    | 172      | 2025-06-21 | Avery Joseph  | Fictional sample clinical note for database testing.
+51         | Olivia Charles   | 171      | 2025-06-20 | Taylor Clarke | Fictional sample clinical note for database testing.
+44         | Liam Lewis       | 170      | 2025-06-19 | Morgan Browne | Fictional sample clinical note for database testing.
+37         | Kai Roberts      | 169      | 2025-06-18 | Avery Joseph  | Fictional sample clinical note for database testing.
+30         | Aaron Clarke     | 168      | 2025-06-17 | Taylor Clarke | Fictional sample clinical note for database testing.
+23         | Lily James       | 167      | 2025-06-16 | Morgan Browne | Fictional sample clinical note for database testing.
+16         | Benjamin Browne  | 166      | 2025-06-15 | Avery Joseph  | Fictional sample clinical note for database testing.
+9          | Aaliyah Martin   | 165      | 2025-06-14 | Taylor Clarke | Fictional sample clinical note for database testing.
+2          | Noah Francis     | 164      | 2025-06-13 | Morgan Browne | Fictional sample clinical note for database testing.
+55         | Harper Thomas    | 163      | 2025-06-12 | Avery Joseph  | Fictional sample clinical note for database testing.
+48         | Lucas Williams   | 162      | 2025-06-11 | Taylor Clarke | Fictional sample clinical note for database testing.
+41         | Amara Joseph     | 161      | 2025-06-10 | Morgan Browne | Fictional sample clinical note for database testing.
+34         | Thomas George    | 160      | 2025-06-09 | Avery Joseph  | Fictional sample clinical note for database testing.
+27         | Chloe Baptiste   | 159      | 2025-06-08 | Taylor Clarke | Fictional sample clinical note for database testing.
+20         | Henry King       | 158      | 2025-06-07 | Morgan Browne | Fictional sample clinical note for database testing.
+13         | Charlotte Taylor | 157      | 2025-06-06 | Avery Joseph  | Fictional sample clinical note for database testing.
+6          | Ethan Green      | 156      | 2025-06-05 | Taylor Clarke | Fictional sample clinical note for database testing.
+59         | Grace Matthew    | 155      | 2025-06-04 | Morgan Browne | Fictional sample clinical note for database testing.
+52         | Elijah Smith     | 154      | 2025-06-03 | Avery Joseph  | Fictional sample clinical note for database testing.
+45         | Isabella Daniel  | 153      | 2025-06-02 | Taylor Clarke | Fictional sample clinical note for database testing.
+38         | Emily Peters     | 152      | 2025-06-01 | Morgan Browne | Fictional sample clinical note for database testing.
+31         | Maya Charles     | 151      | 2025-05-31 | Avery Joseph  | Fictional sample clinical note for database testing.
+24         | Alexander Lewis  | 150      | 2025-05-30 | Taylor Clarke | Fictional sample clinical note for database testing.
+17         | Ella Roberts     | 149      | 2025-05-29 | Morgan Browne | Fictional sample clinical note for database testing.
+10         | Mason Clarke     | 148      | 2025-05-28 | Avery Joseph  | Fictional sample clinical note for database testing.
+3          | Mia James        | 147      | 2025-05-27 | Taylor Clarke | Fictional sample clinical note for database testing.
+56         | Benjamin Browne  | 146      | 2025-05-26 | Morgan Browne | Fictional sample clinical note for database testing.
+49         | Aaliyah Martin   | 145      | 2025-05-25 | Avery Joseph  | Fictional sample clinical note for database testing.
+42         | Noah Francis     | 144      | 2025-05-24 | Taylor Clarke | Fictional sample clinical note for database testing.
+35         | Aria Thomas      | 143      | 2025-05-23 | Morgan Browne | Fictional sample clinical note for database testing.
+28         | Nathan Williams  | 142      | 2025-05-22 | Avery Joseph  | Fictional sample clinical note for database testing.
+21         | Zara Joseph      | 141      | 2025-05-21 | Taylor Clarke | Fictional sample clinical note for database testing.
+14         | James George     | 140      | 2025-05-20 | Morgan Browne | Fictional sample clinical note for database testing.
+7          | Sofia Baptiste   | 139      | 2025-05-19 | Avery Joseph  | Fictional sample clinical note for database testing.
+60         | Henry King       | 138      | 2025-05-18 | Taylor Clarke | Fictional sample clinical note for database testing.
+53         | Charlotte Taylor | 137      | 2025-05-17 | Morgan Browne | Fictional sample clinical note for database testing.
+46         | Ethan Green      | 136      | 2025-05-16 | Avery Joseph  | Fictional sample clinical note for database testing.
+39         | Jordan Matthew   | 135      | 2025-05-15 | Taylor Clarke | Fictional sample clinical note for database testing.
+32         | Ryan Smith       | 134      | 2025-05-14 | Morgan Browne | Fictional sample clinical note for database testing.
+25         | Nia Daniel       | 133      | 2025-05-13 | Avery Joseph  | Fictional sample clinical note for database testing.
+18         | Daniel Peters    | 132      | 2025-05-12 | Taylor Clarke | Fictional sample clinical note for database testing.
+11         | Olivia Charles   | 131      | 2025-05-11 | Morgan Browne | Fictional sample clinical note for database testing.
+
+Rows returned: 60
+
+__________________________________________________________________________________________
+STATEMENT 22: Q18. Medicines never prescribed (correlated NOT EXISTS)
+__________________________________________________________________________________________
+QUERY RUN:
+SELECT m.medicine_id, m.medicine_name, m.category, m.stock_quantity
+FROM MEDICINE AS m
+WHERE NOT EXISTS (
+    SELECT 1 FROM PRESCRIPTION_ITEM AS pi
+    WHERE pi.medicine_id = m.medicine_id
+)
+ORDER BY m.medicine_name;
+
+OUTPUT:
+No rows returned.
+
+__________________________________________________________________________________________
+Execution finished: 2026-12-30 12:03:26

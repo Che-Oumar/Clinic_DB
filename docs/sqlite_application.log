@@ -1,0 +1,20 @@
+2026-12-30 12:17:45,419 INFO operation_start name=schedule_appointment
+2026-12-30 12:17:45,423 INFO operation_complete name=schedule_appointment value=241
+2026-12-30 12:17:45,424 INFO operation_start name=record_visit_payment
+2026-12-30 12:17:45,428 INFO operation_complete name=record_visit_payment value=191
+2026-12-30 12:17:45,455 INFO operation_start name=create_patient
+2026-12-30 12:17:45,460 INFO operation_complete name=create_patient value=61
+2026-12-30 12:17:45,460 INFO operation_start name=search_patients
+2026-12-30 12:17:45,463 INFO operation_complete name=search_patients rows=1
+2026-12-30 12:17:45,463 INFO operation_start name=update_patient_contact
+2026-12-30 12:17:45,466 INFO operation_complete name=update_patient_contact value=1
+2026-12-30 12:18:04,182 INFO operation_start name=schedule_appointment
+2026-12-30 12:18:04,186 INFO operation_complete name=schedule_appointment value=241
+2026-12-30 12:18:04,186 INFO operation_start name=record_visit_payment
+2026-12-30 12:18:04,190 INFO operation_complete name=record_visit_payment value=191
+2026-12-30 12:18:04,196 INFO operation_start name=create_patient
+2026-12-30 12:18:04,200 INFO operation_complete name=create_patient value=61
+2026-12-30 12:18:04,200 INFO operation_start name=search_patients
+2026-12-30 12:18:04,202 INFO operation_complete name=search_patients rows=1
+2026-12-30 12:18:04,202 INFO operation_start name=update_patient_contact
+2026-12-30 12:18:04,205 INFO operation_complete name=update_patient_contact value=1

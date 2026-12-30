@@ -1,102 +1,24 @@
--- PostgreSQL Views
+-- Four reusable PostgreSQL reporting views. security_invoker preserves table RLS.
+CREATE OR REPLACE VIEW vw_appointment_details WITH (security_invoker = true) AS
+SELECT a.appointment_id, a.appointment_date, a.appointment_time, a.reason, a.status,
+       p.patient_id, p.first_name || ' ' || p.last_name AS patient_name,
+       s.staff_id, s.first_name || ' ' || s.last_name AS staff_name, s.role AS staff_role
+FROM appointment a JOIN patient p USING(patient_id) JOIN staff s USING(staff_id);
 
--- View 1: Patient Appointment View. Displays patient details, appointments and assigned staff.
-CREATE OR REPLACE VIEW patient_appointment_view AS
-SELECT p.patient_id,
-    p.first_name,
-    p.last_name,
-    p.phone,
-    a.appointment_id,
-    a.appointment_date,
-    a.appointment_time,
-    a.status,
-    s.first_name AS staff_first_name,
-    s.last_name AS staff_last_name,
-    s.role AS staff_role
-FROM patient p
-JOIN appointment a
-    ON p.patient_id = a.patient_id
-JOIN staff s
-    ON a.staff_id = s.staff_id;
+CREATE OR REPLACE VIEW vw_monthly_visit_summary WITH (security_invoker = true) AS
+SELECT to_char(visit_date, 'YYYY-MM') AS visit_month, COUNT(*) AS total_visits,
+       COUNT(DISTINCT patient_id) AS unique_patients
+FROM visit GROUP BY to_char(visit_date, 'YYYY-MM');
 
+CREATE OR REPLACE VIEW vw_diagnosis_frequency WITH (security_invoker = true) AS
+SELECT d.diagnosis_id, d.diagnosis_name, d.diagnosis_code,
+       COUNT(vd.visit_diagnosis_id) AS diagnosis_count
+FROM diagnosis d LEFT JOIN visit_diagnosis vd USING(diagnosis_id)
+GROUP BY d.diagnosis_id, d.diagnosis_name, d.diagnosis_code;
 
--- View 2: Completed Visit View. Displays completed visits with patient and attending staff details.
-CREATE OR REPLACE VIEW completed_visit_view AS
-SELECT v.visit_id,
-    v.visit_date,
-    p.patient_id,
-    p.first_name AS patient_first_name,
-    p.last_name AS patient_last_name,
-    s.first_name AS staff_first_name,
-    s.last_name AS staff_last_name,
-    s.role AS staff_role
-FROM visit v
-JOIN appointment a
-    ON v.appointment_id = a.appointment_id
-JOIN patient p
-    ON a.patient_id = p.patient_id
-JOIN staff s
-    ON a.staff_id = s.staff_id;
-
-
--- View 3: Prescription Details View. Displays prescriptions, patients, prescribing staff and medicines.
-CREATE OR REPLACE VIEW prescription_details_view AS
-SELECT pr.prescription_id,
-    pr.prescription_date,
-    p.patient_id,
-    p.first_name AS patient_first_name,
-    p.last_name AS patient_last_name,
-    s.first_name AS staff_first_name,
-    s.last_name AS staff_last_name,
-    m.medicine_id,
-    m.medicine_name,
-    pi.quantity,
-    pi.duration_days
-FROM prescription pr
-JOIN visit v
-    ON pr.visit_id = v.visit_id
-JOIN appointment a
-    ON v.appointment_id = a.appointment_id
-JOIN patient p
-    ON a.patient_id = p.patient_id
-JOIN staff s
-    ON pr.staff_id = s.staff_id
-JOIN prescription_item pi
-    ON pr.prescription_id = pi.prescription_id
-JOIN medicine m
-    ON pi.medicine_id = m.medicine_id;
-
-
--- View 4: Payment Details View. Displays payment information alongside patient details.
-CREATE OR REPLACE VIEW payment_details_view AS
-SELECT pay.payment_id,
-    pay.payment_date,
-    pay.amount,
-    pay.payment_method,
-    pay.payment_status,
-    v.visit_id,
-    p.patient_id,
-    p.first_name AS patient_first_name,
-    p.last_name AS patient_last_name
-FROM payment pay
-JOIN visit v
-    ON pay.visit_id = v.visit_id
-JOIN appointment a
-    ON v.appointment_id = a.appointment_id
-JOIN patient p
-    ON a.patient_id = p.patient_id;
-
-
--- View 5: Medicine Stock View. Displays medicine details and identifies medicines with low stock.
-CREATE OR REPLACE VIEW medicine_stock_view AS
-SELECT medicine_id,
-    medicine_name,
-    category,
-    unit_price,
-    stock_quantity,
-    CASE
-        WHEN stock_quantity = 0 THEN 'Out of Stock'
-        WHEN stock_quantity <= 10 THEN 'Low Stock'
-        ELSE 'In Stock'
-    END AS stock_status
+CREATE OR REPLACE VIEW vw_medicine_inventory WITH (security_invoker = true) AS
+SELECT medicine_id, medicine_name, category, unit_price, stock_quantity,
+       unit_price * stock_quantity AS inventory_value,
+       CASE WHEN stock_quantity = 0 THEN 'Out of stock'
+            WHEN stock_quantity <= 10 THEN 'Low stock' ELSE 'In stock' END AS stock_status
 FROM medicine;
