@@ -7,9 +7,11 @@ The clinic needs linked records for patients, staff, appointments, visits, diagn
 The database has ten related tables: PATIENT, STAFF, APPOINTMENT, VISIT, DIAGNOSIS, VISIT_DIAGNOSIS, MEDICINE, PRESCRIPTION, PRESCRIPTION_ITEM, and PAYMENT. The ERD is in `docs/erd.md`, the column-level dictionary is in `docs/data_dictionary.md`, and business rules and normalization are in `docs/submission_report.md`.
 
 ## Technology
+
 Python, SQLite, PostgreSQL, Supabase, psycopg, and python-dotenv.
 
 ## What it does
+
 - Patient records: create, search, and update contact information
 - Appointment scheduling: assign a patient and staff member to an available time slot
 - Clinical records: link appointments to visits and visits to diagnoses
@@ -19,6 +21,7 @@ Python, SQLite, PostgreSQL, Supabase, psycopg, and python-dotenv.
 - Security: apply Supabase Row Level Security (RLS) policies for patients and clinic staff
 
 ## Role-based access
+
 - Patient: read only their own patient record
 - Receptionist: manage patient and appointment records and payment records
 - Doctor: access patient, appointment, visit, diagnosis, medicine, and prescription workflows
@@ -29,6 +32,7 @@ Python, SQLite, PostgreSQL, Supabase, psycopg, and python-dotenv.
 The SQL policies use lowercase `clinic_role` claims: `receptionist`, `doctor`, `nurse`, `pharmacist`, or `admin`. Patient self-read uses the `patient_id` claim. Set these values in Supabase `app_metadata` from a trusted administrative process; users must not set their own access claims.
 
 ## Setup
+
 Run commands from the project folder.
 
 1. Install Python 3.10 or later, then run `pip install -r requirements.txt`.
@@ -37,9 +41,11 @@ Run commands from the project folder.
 4. Run SQLite reports with `python src/run_queries.py`.
 
 ## Build the database (Supabase SQL Editor)
+
 Run `database/PostgreSQL/postgres_rebuild.sql` on an empty or disposable project. It drops and recreates the project tables, so it must not be used where existing project data must be retained.
 
 The matching ordered instructions are also in `database/PostgreSQL/Postgres_order.txt`. For modular setup, run these files in order:
+
 1. `database/PostgreSQL/schema.sql`
 2. `database/PostgreSQL/seed_data.sql`
 3. `database/PostgreSQL/functions.sql`
@@ -107,7 +113,8 @@ The query runner writes SQL, results, and errors to `docs/query_execution_log.tx
 - `database/SQLite/` - SQLite prototype, rebuild scripts, CRUD examples, reports, and transaction examples
 - `src/` - SQLite and PostgreSQL workflows and the report query runner
 - `tests/` - automated SQLite checks and PostgreSQL validation scripts
-- `docs/` - ERD, dictionary, project report, logs, deployment record, and editable report draft
+- `docs/` - ERD, dictionary, source guidance, project reports, logs, deployment record, and editable report draft
+- `docs/reference/` - original project plan, group guidance, revised pair guidance, and Disaster Relief example
 
 ## Contributions
 The lecturer approved this six-person group:
@@ -143,6 +150,9 @@ OpenAI Codex was used to organize project requirements and prepare code and docu
 - All 18 SQLite and all 18 PostgreSQL reports ran locally; the consolidated PostgreSQL rebuild was run twice successfully.
 - Six SQLite workflow/integrity tests and 17 PostgreSQL smoke checks passed locally.
 - Live Supabase deployment, real Supabase role behavior, hosted Python workflows, screenshots, and team contribution evidence still need to be completed and recorded.
+
+
+
 
 
 

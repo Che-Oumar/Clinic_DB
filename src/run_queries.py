@@ -10,7 +10,7 @@ LOG_PATH = LOG_DIR / "query_execution_log.txt"
 
 
 def split_sql_file(sql_text):
-    """Split a SQL script into statements while keeping preceding comments."""
+    ##Split a SQL script into statements while keeping preceding comments.
     statements = []
     pending_comments = []
     buffer = []
