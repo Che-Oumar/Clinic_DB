@@ -32,6 +32,8 @@ Deployment, security, and application
 - Verify hosted tables, primary/foreign keys, checks, views, functions, triggers, imported data, and RLS settings.
 - Test with real Supabase Auth accounts for at least two contrasting roles; record allowed and denied access outcomes, including patient self-read and relevant staff access.
 - The Python connection check now passes. Live catalog inspection found RLS enabled on all ten tables and eleven policies; patient and pharmacist role-claim checks passed. Evidence is in docs/supabase_live_validation_log.txt.
+- Live catalog verification found ten tables, four views, four application functions, two trigger functions, two triggers, ten primary keys, twelve foreign keys, nine unique constraints, nine checks, and 1,154 sample rows.
+- The interactive terminal starts and exits cleanly against Supabase. A hosted appointment report returned 240 rows.`r`n- All 18 SQLite and all 18 live Supabase reports now return at least one row. Counts are in docs/report_query_row_counts.txt.
 - The current psycopg app connects as the postgres role, which has BYPASSRLS. Keep that DATABASE_URL server-side; it does not give app workflows per-user RLS. If user-scoped Python access is required, add Supabase Auth/JWT-backed requests and test with real Auth accounts.
 - The hosted Python appointment report now passed with 240 rows. Run hosted Python patient create/search/update, appointment scheduling, and payment workflows; add safe screenshots.
 - Test with real Supabase Auth accounts because the live role-claim check used controlled session claims, not Auth logins.
@@ -55,3 +57,4 @@ ____________________
 - docs/application.log (includes the sanitized failed connection-check record)
 - docs/testing_and_deployment.md
 - docs/team_records.md
+

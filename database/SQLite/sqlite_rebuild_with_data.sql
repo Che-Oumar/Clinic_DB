@@ -1256,3 +1256,12 @@ INSERT INTO PAYMENT (payment_id, visit_id, payment_date, amount, payment_method,
 INSERT INTO PAYMENT (payment_id, visit_id, payment_date, amount, payment_method, payment_status) VALUES (188, 188, '2025-07-07', 90, 'Insurance', 'Paid');
 INSERT INTO PAYMENT (payment_id, visit_id, payment_date, amount, payment_method, payment_status) VALUES (189, 189, '2025-07-08', 102.5, 'Cash', 'Pending');
 INSERT INTO PAYMENT (payment_id, visit_id, payment_date, amount, payment_method, payment_status) VALUES (190, 190, '2025-07-09', 115, 'Card', 'Paid');
+
+-- Fictional coverage rows for report filters: a 2026 scheduled appointment
+-- for a patient without a visit, plus a low-stock medicine never prescribed.
+INSERT INTO PATIENT (patient_id, first_name, last_name, date_of_birth, phone, email, address)
+VALUES (61, 'Demo', 'NoVisit', '1990-01-01', '+1-268-555-2060', 'query.novisit@example.test', '61 Fictional Lane, St. John''s');
+INSERT INTO MEDICINE (medicine_id, medicine_name, category, unit_price, stock_quantity)
+VALUES (11, 'Fictional Low Stock Sample', 'Test inventory', 1.00, 5);
+INSERT INTO APPOINTMENT (appointment_id, patient_id, staff_id, appointment_date, appointment_time, reason, status)
+VALUES (241, 61, 1, '2026-06-15', '10:00', 'Fictional report coverage appointment', 'Scheduled');

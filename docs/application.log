@@ -118,3 +118,5 @@ psycopg.OperationalError: failed to resolve host 'db.lvbkaynvggwjhwdzdpal.supaba
 2026-12-30 17:26:01,961 INFO operation_complete name=check_connection completed
 2026-12-30 17:32:37,588 INFO operation_start name=appointment_report
 2026-12-30 17:32:38,459 INFO operation_complete name=appointment_report rows=240
+2026-12-30 17:38:01,764 INFO operation_start name=check_connection
+2026-12-30 17:38:02,661 INFO operation_complete name=check_connection completed

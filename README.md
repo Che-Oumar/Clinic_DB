@@ -40,8 +40,35 @@ Run commands from the project folder.
 1. Install Python 3.10 or later, then run `pip install -r requirements.txt`.
 2. Copy `.env.example` to `.env` and set `DATABASE_URL` to the private PostgreSQL connection string. `.env` is ignored by Git. Never submit it or place a service-role key in an application.
 3. Use `src/sqlite_app.py` for local SQLite workflows or `src/clinic_app.py` for PostgreSQL workflows.
-4. Check the configured Supabase connection with `python -m src.clinic_app --check-connection`. The app reads the private `DATABASE_URL` from `.env` and requires TLS.
-5. Run SQLite reports with `python src/run_queries.py`.
+4. Start the interactive PostgreSQL/Supabase terminal with `python -m src.clinic_terminal`.
+5. Check the configured Supabase connection without opening the menu with `python -m src.clinic_app --check-connection`.
+6. Run SQLite reports with `python src/run_queries.py`.
+
+## Interactive PostgreSQL terminal
+
+Run this command from the project root:
+
+```powershell
+python -m src.clinic_terminal
+```
+
+The menu offers patient search and creation, contact updates, appointment scheduling, visit/payment recording, and appointment reports. Enter `0` to exit. Use fictional demo data. The terminal reads `DATABASE_URL` from `.env` and requires TLS.
+
+For direct Python prompt use, start:
+
+```powershell
+python -i -c "from src import clinic_app"
+```
+
+At the `>>>` prompt, for example:
+
+```python
+clinic_app.check_connection()
+clinic_app.search_patients("Amara")
+clinic_app.appointment_report("2025-01-01", "2025-12-31")
+```
+
+The PostgreSQL app currently connects as the `postgres` database role, which has `BYPASSRLS`. Keep this trusted terminal/backend server-side and do not expose its connection string to users. Real user-scoped RLS must be accessed and tested through Supabase Auth/JWT-backed requests.
 
 ## Build the database (Supabase SQL Editor)
 
@@ -114,10 +141,10 @@ The query runner writes SQL, results, and errors to `docs/query_execution_log.tx
 ## Folders
 - `database/PostgreSQL/` - PostgreSQL rebuild, schema, data, functions, triggers, views, security, reports, and transaction scripts
 - `database/SQLite/` - SQLite prototype, rebuild scripts, CRUD examples, reports, and transaction examples
-- `src/` - SQLite and PostgreSQL workflows and the report query runner
+- `src/` - SQLite workflows, PostgreSQL/Supabase workflows, interactive terminal, and report query runner
 - `tests/` - automated SQLite checks and PostgreSQL validation scripts
 - `docs/` - ERD, dictionary, source guidance, project reports, logs, deployment record, and editable report draft
-- `docs/reference/` - original project plan, group guidance, revised pair guidance, and Disaster Relief example
+
 
 ## Contributions
 The lecturer approved this six-person group:
@@ -127,7 +154,7 @@ The lecturer approved this six-person group:
 - Melissa Knight - 500000537
 - Che-Oumar Weston - 500001890
 - Jahiem Dazzel - student ID to add
-- Trevern Lamontigne - 500002227
+- Trevern Lamontagne - 500002227
 
 Record role assignments, each member's actual work, cross-role rotation, and the two integration reviews in `docs/team_records.md`. Do not invent dates or evidence. Submit confidential peer evaluations separately.
 
@@ -150,10 +177,11 @@ The included prototype is `database/SQLite/clinic.db`. Rebuild the schema and su
 OpenAI Codex was used to organize project requirements and prepare code and documentation drafts. The group should add representative prompts, describe its own verification, and cite any additional source material or libraries it consulted.
 
 ## Additional implementation and submission notes
-- PostgreSQL sample data is derived from the SQLite project and contains 1,154 fictional rows.
+- PostgreSQL sample data is derived from the SQLite project and contains 1,157 fictional rows, including edge cases for low-stock, no-visit, unprescribed-medicine, and upcoming-appointment reports.
 - All 18 SQLite and all 18 PostgreSQL reports ran locally; the consolidated PostgreSQL rebuild was run twice successfully.
 - Six SQLite workflow/integrity tests and 17 PostgreSQL smoke checks passed locally.
 - Live Supabase deployment, real Supabase role behavior, hosted Python workflows, screenshots, and team contribution evidence still need to be completed and recorded.
+
 
 
 

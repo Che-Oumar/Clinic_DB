@@ -1165,3 +1165,17 @@ INSERT INTO payment (payment_id, visit_id, payment_date, amount, payment_method,
 INSERT INTO payment (payment_id, visit_id, payment_date, amount, payment_method, payment_status) VALUES (190, 190, '2025-07-09', 115, 'Card', 'Paid');
 SELECT setval(pg_get_serial_sequence('public.payment', 'payment_id'), (SELECT MAX(payment_id) FROM payment), true);
 COMMIT;
+
+-- Fictional coverage rows for report filters: a 2026 scheduled appointment
+-- for a patient without a visit, plus a low-stock medicine never prescribed.
+BEGIN;
+INSERT INTO patient (patient_id, first_name, last_name, date_of_birth, phone, email, address)
+VALUES (61, 'Demo', 'NoVisit', '1990-01-01', '+1-268-555-2060', 'query.novisit@example.test', '61 Fictional Lane, St. John''s');
+INSERT INTO medicine (medicine_id, medicine_name, category, unit_price, stock_quantity)
+VALUES (11, 'Fictional Low Stock Sample', 'Test inventory', 1.00, 5);
+INSERT INTO appointment (appointment_id, patient_id, staff_id, appointment_date, appointment_time, reason, status)
+VALUES (241, 61, 1, '2026-06-15', '10:00', 'Fictional report coverage appointment', 'Scheduled');
+SELECT setval(pg_get_serial_sequence('public.patient', 'patient_id'), (SELECT MAX(patient_id) FROM patient), true);
+SELECT setval(pg_get_serial_sequence('public.medicine', 'medicine_id'), (SELECT MAX(medicine_id) FROM medicine), true);
+SELECT setval(pg_get_serial_sequence('public.appointment', 'appointment_id'), (SELECT MAX(appointment_id) FROM appointment), true);
+COMMIT;

@@ -1,6 +1,6 @@
 -- PostgreSQL versions of the 18 clinic reporting queries. Views are created by postgres_rebuild.sql.
 
--- 6 BASIC / INTERMEDIATE REPORT QUERIES
+--  BASIC / INTERMEDIATE REPORT QUERIES
 
 -- Q1. Patient directory
 SELECT patient_id, first_name, last_name, date_of_birth, phone, email
@@ -39,9 +39,7 @@ FROM PAYMENT
 WHERE payment_status = 'Pending'
 ORDER BY payment_date, payment_id;
 
--- ============================================================
--- 6 JOIN / AGGREGATE REPORT QUERIES
--- ============================================================
+--  JOIN / AGGREGATE REPORT QUERIES
 
 -- Q7. Appointment volume and status by staff member
 SELECT s.staff_id, s.first_name || ' ' || s.last_name AS staff_name,
@@ -93,10 +91,8 @@ JOIN PRESCRIPTION_ITEM AS pi ON pi.medicine_id = m.medicine_id
 GROUP BY m.medicine_id, m.medicine_name, m.category
 ORDER BY units_prescribed DESC, m.medicine_name;
 
--- ============================================================
 -- 6 ADVANCED REPORT QUERIES
 -- At least Q13-Q16 use CTEs or window functions as requested by the guidance.
--- ============================================================
 
 -- Q13. Rank staff by completed visits using a window function
 WITH staff_visits AS (

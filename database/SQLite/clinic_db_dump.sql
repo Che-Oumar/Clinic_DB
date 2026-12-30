@@ -1254,3 +1254,11 @@ INSERT INTO "VISIT_DIAGNOSIS" VALUES (188,188,9);
 INSERT INTO "VISIT_DIAGNOSIS" VALUES (189,189,10);
 INSERT INTO "VISIT_DIAGNOSIS" VALUES (190,190,1);
 COMMIT;
+
+-- Fictional coverage rows for report filters: a 2026 scheduled appointment
+-- for a patient without a visit, plus a low-stock medicine never prescribed.
+INSERT INTO "PATIENT" VALUES (61,'Demo','NoVisit','1990-01-01','+1-268-555-2060','query.novisit@example.test','61 Fictional Lane, St. John''s');
+INSERT INTO "MEDICINE" VALUES (11,'Fictional Low Stock Sample','Test inventory',1,5);
+INSERT INTO "APPOINTMENT" VALUES (241,61,1,'2026-06-15','10:00','Fictional report coverage appointment','Scheduled');
+
+

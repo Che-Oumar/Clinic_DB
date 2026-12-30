@@ -29,3 +29,21 @@ Database role check: postgres has rolbypassrls=true; these direct psycopg workfl
 Hosted patient create/search/update, appointment scheduling, and payment workflows remain untested.
 
 
+
+LIVE CATALOG INVENTORY
+____________________
+Tables: 10
+Views: 4
+Application functions: 4
+Trigger functions: 2
+Triggers: 2
+Primary keys: 10
+Foreign keys: 12
+Unique constraints: 9
+Check constraints: 9
+Sample rows: 1,154 total
+
+INTERACTIVE TERMINAL
+____________________
+python -m src.clinic_terminal connected, displayed its menu, and exited cleanly after selecting 0. No data-changing option was selected.
+

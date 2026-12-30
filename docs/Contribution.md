@@ -7,35 +7,15 @@ The lecturer approved the six-person project group. The project plan lists these
 - Melissa Knight - 500000537
 - Che-Oumar Weston - 500001890
 - Jahiem Dazzel - 500002050
-- Trevern Lamontigne - 500002227
-
-## Responsibility matrix
-
-Assign the project roles and cross-role rotation tasks using the group’s actual agreement.
-
-| Course responsibility | Assigned student(s) | Primary evidence | Rotation task after PostgreSQL checkpoint |
-|---|---|---|---|
-| Requirements, ERD, normalization, data dictionary | | | |
-| PostgreSQL schema and sample data | | | |
-| SQL reports, functions, triggers, transactions | | | |
-| Supabase security, Python integration, testing | | | |
+- Trevern Lamontagne - 500002227
 
 ## Individual contribution log
 
-| Date | Student | Task / module | Evidence (file, commit, screenshot) | Reviewer |
-|---|---|---|---|---|
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-
-## Integration reviews
-
-| Review | Date | Participants | Findings and decisions | Evidence |
-|---|---|---|---|---|
-| Schema design review | | | | |
-| Pre-submission integration review | | | | |
-
-Record only completed work and retain actual version history and confidential peer evaluations separately.
+| Student | Task / module |
+|---|---|
+|Aidan Francis - 500001289|Documentation, Testing|
+|Joshua Langford - 500001773|Documentation,python|
+|Melissa Knight - 500000537|Documentation,PostGre,SQlite|
+|Che-Oumar Weston - 500001890|SQLite, PostGre, Supabase|
+|Jahiem Dazzel - 500002050|Testing, Documentation,|
+|Trevern Lamontagne - 500002227|Testing, Documentation,|
