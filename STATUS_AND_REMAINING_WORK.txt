@@ -1,4 +1,94 @@
 NEEDED
--RLS Documentation
--Pythin Documentation
--Roles Documentation
+- RLS Documentation
+- Roles Documentation
+
+DESCRIPTION OF PYTHON FILES
+Here is what each Python file is for and what its functions do.
+
+**src\clinic_app.py**
+This file has the main clinic actions for Supabase. It checks that someone is logged in and has the right role before it lets them use an action. It also writes a summary or error to docs/application.log.
+
+Functions:
+- logged_operation(function): writes when an action starts and whether it worked or failed. It keeps patient details out of the log.
+- login(email, password): sends the login details to the sign-in code and returns the user's role.
+- logout(): signs out the user and clears the saved login information.
+- get_role(): gives back the current user's role. It gives an error if no one is logged in.
+- _client(): checks that a user is logged in, then gives back the Supabase client used for the request.
+- check_connection(): checks the private PostgreSQL connection in DATABASE_URL and returns the database name, role, and server version. This is just a connection check; it does not test RLS for a signed-in user.
+- create_patient(...): adds a patient and gives back the new patient ID.
+- search_patients(term): looks for the term in patient names and email, removes duplicate matches, and returns the results in name order.
+- update_patient_contact(...): changes a patient's phone, email, and address, then returns how many rows changed.
+- schedule_appointment(...): adds an appointment with Scheduled status and gives back its ID.
+- record_payment(...): asks the database function to record a payment for an existing visit and returns its result.
+- appointment_report(start_date, end_date): gets appointments in the date range from the report view.
+- list_medicines(): gets the medicine list in name order.
+- Main-program block: lets you run the private connection check with --check-connection and prints whether it worked.
+
+**src\clinic_terminal.py**
+This file is the menu you use in the terminal. It asks you to sign in, shows the options for your role, asks for the information needed for an action, and calls the matching function in clinic_app.py. It hides password typing and signs out when you exit.
+
+Functions:
+- _show_patients(): asks for a name or email, searches for matching patients, and prints the results.
+- _create_patient(): asks for patient details, creates the patient, and shows the new ID.
+- _update_patient(): asks which patient to update and collects their new contact details.
+- _schedule_appointment(): asks for the patient, staff member, date, time, and reason, then schedules the appointment.
+- _record_payment(): asks for the visit, amount, method, and status, then records the payment.
+- _show_medicines(): gets the medicine list and prints it.
+- _appointment_report(): asks for a start and end date, then prints appointments in that range.
+- main(): signs in, shows the role's menu, runs the selected action, handles input or action errors, and signs out when done.
+- MENU: connects each menu number to its name and action.
+- ROLE_OPTIONS: says which menu numbers each role can use. The app and Supabase also check access when a request is made.
+- Main-program block: starts the menu when you run python -m src.clinic_terminal.
+
+**src\db.py**
+This file handles the Supabase connection and login. It reads the project URL and publishable key from the environment, checks the user's role after login, and logs sign-in and sign-out events without saving passwords.
+
+Functions:
+- get_client(): makes the Supabase client the first time it is needed and reuses it after that. It reports an error if the URL or key is missing.
+- login(email, password): signs in through Supabase Auth, asks the database for the user's role, checks that the role is one the app knows, and saves the active user and role.
+- logout(): signs out and clears the saved user and role.
+- get_role(): returns the signed-in user's role or gives an error if there is no active login.
+- get_user_id(): returns the signed-in user's Supabase ID. It requires a current login.
+- require_role(allowed_roles): checks that the current role is in the allowed list. If it is not, the function stops the action with a permission error.
+- _ROLES: the list of role names the app accepts.
+
+**src\run_queries.py**
+This file runs the SQLite report queries and saves the SQL, results, row counts, and any errors to docs/query_execution_log.txt.
+
+Functions:
+- split_sql_file(sql_text): breaks the report SQL file into complete statements and keeps the comments with each statement so the log can say what each query is for.
+- format_rows(cursor): lines up the column names and results so the output is easier to read. It also says when a query returns no rows.
+- main(): checks that the database and SQL file are there, runs each statement, writes the results or errors to the log, and closes the database.
+- Main-program block: runs main() when you start this file directly with python src/run_queries.py.
+
+**src\sqlite_app.py**
+This file has the local SQLite version of the clinic actions. It opens the database with foreign-key checks on, uses transactions for database changes, and writes action summaries and errors to docs/sqlite_application.log.
+
+Functions:
+- logged_operation(function): logs when an action starts and whether it worked or failed, without writing patient details.
+- _connect(): opens the SQLite database, turns on foreign-key checks, commits successful work, rolls back failed work, and closes the connection.
+- create_patient(...): adds a patient and returns the new ID.
+- search_patients(term): finds up to 50 patients by first name, last name, or email and returns the matching rows.
+- update_patient_contact(...): changes a patient's phone, email, and address and returns how many rows changed.
+- schedule_appointment(...): adds a scheduled appointment and returns its ID.
+- record_visit_payment(appointment_id, amount, method, status): finds or creates a visit for the appointment, marks the appointment completed, adds the payment, and returns the payment ID. These changes are in one transaction, so they roll back together if a step fails.
+- appointment_report(start_date, end_date): gets appointment details from the SQLite report view for the date range.
+
+**tests\__init__.py**
+This file marks the tests folder as a Python package. It has no functions or tests of its own.
+
+**tests\test_clinic_sqlite.py**
+This file checks the SQLite database and Python actions. Each test uses a temporary copy of the database, so the tests do not change the project's main database.
+
+Test setup and helper functions:
+- setUp(): makes a temporary folder, copies the clinic database into it, and points sqlite_app at the copy.
+- tearDown(): puts sqlite_app back to its original database path and removes the temporary folder.
+
+Test functions:
+- test_seed_data_and_query_inventory(): checks that the database has at least 200 rows across the clinic tables and that the report SQL has 22 statements: four views and 18 reports.
+- test_foreign_key_and_check_constraints_reject_invalid_rows(): checks that the database rejects an appointment with a missing patient and a staff record with an invalid role.
+- test_duplicate_staff_appointment_slot_is_rejected(): checks that the database rejects two appointments for the same staff member at the same date and time.
+- test_python_patient_create_search_update(): checks that Python can add a patient, find them, update their contact details, and save the changes.
+- test_python_appointment_payment_workflow(): checks that Python can schedule an appointment, create the visit and payment, and mark the appointment Completed.
+- test_multistep_transaction_rolls_back_as_a_unit(): makes appointment and payment changes, rolls them back, and checks that the original data stayed the same.
+- Main-program block: runs the tests with detailed output when this test file is started directly.
