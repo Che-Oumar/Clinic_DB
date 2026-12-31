@@ -132,3 +132,13 @@ Traceback (most recent call last):
   File "C:\Users\cheou\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\postgrest\_sync\request_builder.py", line 109, in execute
     raise APIError(dict(json_obj))
 postgrest.exceptions.APIError: {'message': 'invalid input syntax for type date: "2"', 'code': '22007', 'hint': None, 'details': None}
+2026-12-30 21:00:33,939 INFO auth_logout
+2026-12-30 21:00:52,401 INFO auth_login_succeeded role=patient
+2026-12-30 21:02:43,365 INFO auth_logout
+2026-12-30 21:03:25,749 INFO auth_login_succeeded role=pharmacist
+2026-12-30 21:03:51,103 INFO auth_logout
+2026-12-30 21:04:10,303 INFO auth_login_succeeded role=receptionist
+2026-12-30 21:05:18,450 INFO auth_logout
+2026-12-30 21:05:36,138 INFO auth_login_succeeded role=nurse
+2026-12-30 21:05:54,172 INFO auth_logout
+2026-12-30 21:06:09,307 INFO auth_login_succeeded role=doctor

@@ -1,5 +1,5 @@
 \set ON_ERROR_STOP on
--- Run after postgres_rebuild.sql in a disposable local PostgreSQL or Supabase project.
+-- Run after postgres_rebuild.sql 
 DO $$ DECLARE n bigint; BEGIN
   SELECT SUM(x) INTO n FROM (SELECT COUNT(*) x FROM patient UNION ALL SELECT COUNT(*) FROM staff
     UNION ALL SELECT COUNT(*) FROM medicine UNION ALL SELECT COUNT(*) FROM appointment
