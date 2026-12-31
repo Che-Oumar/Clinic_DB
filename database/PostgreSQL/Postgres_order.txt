@@ -18,8 +18,11 @@ Run these files in the order shown:
    Adds prescription stock validation and stock decrement triggers.
 5. views.sql
    Creates reusable reporting views.
-6. supabase_security.sql
-   Enables Row Level Security and adds the policies.
+6. ../../supabase/supabase_security.sql
+   Adds Auth-to-clinic mappings, the get_user_role() function, and Row Level Security policies.
+
+After creating Supabase Auth users, edit and run ../../supabase/supabase_auth_roles.sql
+to map staff/patient accounts. Staff roles come from the mapped STAFF row.
 
 Load the data before installing the triggers so the sample prescription items do not decrease the sample inventory a second time. Run each file once in order on a clean project.
 

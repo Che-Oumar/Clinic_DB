@@ -1,14 +1,36 @@
 # Community Health Clinic Database Project
 
-## The problem
-The clinic needs linked records for patients, staff, appointments, visits, diagnoses, prescriptions, medicines, and payments. This database reduces repeated entry, protects data quality, and supports clinic operations and reporting. All records are fictional.
+## Python commands
+
+Run these commands from the project folder. Configure `.env` with `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Create Supabase Auth users, apply `supabase/supabase_security.sql`, then map accounts using `supabase/supabase_auth_roles.sql`.
+
+| Command | Description |
+| --- | --- |
+| `python -m pip install -r requirements.txt` | Install the Python packages used by the project. |
+| `python -m src.clinic_terminal` | Sign in with Supabase Auth, then open the role-protected clinic menu. |
+| `python -i -c "from src import clinic_app"` | Open a Python prompt; call `clinic_app.login(email, password)` before protected workflows. |
+| `python -m src.clinic_app --check-connection` | Check the PostgreSQL/Supabase connection configured in `.env`. |
+| `python src/run_queries.py` | Run and log the SQLite report queries. |
+
+**Login:** The terminal prompts for an email and password from a Supabase Auth account. These seeded emails are the example identities used by the role-mapping SQL:
+
+| Clinic role | Seeded email | Linked row | Proposed password (not yet configured) |
+| --- | --- | --- | --- |
+| Receptionist | `staff3@clinic.example.test` | `staff_id = 3` | `Orbited` |
+| Doctor | `staff1@clinic.example.test` | `staff_id = 1` | `Valued` |
+| Nurse | `staff2@clinic.example.test` | `staff_id = 2` | `Cobalt` |
+| Pharmacist | `staff4@clinic.example.test` | `staff_id = 4` | `Pinefore` |
+| Patient | `patient1@example.test` | `patient_id = 1` | `Frosted` |
+
+These are proposed demo credentials, not pre-created Supabase Auth users. Create matching Auth users in **Authentication → Users** and set these passwords there before logging in.
 
 ## Database
+
 The database has ten related tables: PATIENT, STAFF, APPOINTMENT, VISIT, DIAGNOSIS, VISIT_DIAGNOSIS, MEDICINE, PRESCRIPTION, PRESCRIPTION_ITEM, and PAYMENT. The ERD is in `docs/erd.md`, the column-level dictionary is in `docs/data_dictionary.md`, and business rules and normalization are in `docs/submission_report.md`.
 
 ## Technology
 
-Python, SQLite, PostgreSQL, Supabase, psycopg, and python-dotenv.
+Python, SQLite, PostgreSQL, Supabase Auth, the Supabase Python client, psycopg, and python-dotenv.
 
 ## What it does
 
@@ -29,20 +51,21 @@ Python, SQLite, PostgreSQL, Supabase, psycopg, and python-dotenv.
 - Pharmacist: access medicine and prescription workflows
 - Administrator: manage all clinic modules
 
-The SQL policies use lowercase `clinic_role` claims: `receptionist`, `doctor`, `nurse`, `pharmacist`, or `admin`. Patient self-read uses the `patient_id` claim. Set these values in Supabase `app_metadata` from a trusted administrative process; users must not set their own access claims.
+The role comes from the authenticated user's mapping to a `staff` row, where the existing staff role is stored. Patient accounts map to a `patient` row. Administrator access uses trusted `app_metadata`. The Python app calls the Supabase `get_user_role()` function after login, matching the Disaster Relief example.
 
-The current psycopg app connects with the `postgres` database role from the private `DATABASE_URL`. That role has `BYPASSRLS`, so this is a trusted server-side workflow and does not enforce per-user RLS. Never expose `.env` or this connection to a client. Real user-facing role checks must use Supabase Auth/JWT-backed access.
+Python workflows use the Supabase client after login, so Supabase sends the authenticated user's JWT with each request and RLS applies at the API. `DATABASE_URL` is only used by the separate connection diagnostic. Never expose `.env`, the database URL, or a secret/service-role key to a client.
 
 ## Setup
 
 Run commands from the project folder.
 
 1. Install Python 3.10 or later, then run `pip install -r requirements.txt`.
-2. Copy `.env.example` to `.env` and set `DATABASE_URL` to the private PostgreSQL connection string. `.env` is ignored by Git. Never submit it or place a service-role key in an application.
-3. Use `src/sqlite_app.py` for local SQLite workflows or `src/clinic_app.py` for PostgreSQL workflows.
-4. Start the interactive PostgreSQL/Supabase terminal with `python -m src.clinic_terminal`.
-5. Check the configured Supabase connection without opening the menu with `python -m src.clinic_app --check-connection`.
-6. Run SQLite reports with `python src/run_queries.py`.
+2. Copy `.env.example` to `.env`. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` to the project URL and public publishable key. `.env` is ignored by Git. Never submit it or place a secret/service-role key in the application.
+3. Run `supabase/supabase_security.sql` after the database schema exists. Create user accounts in Supabase Authentication, then map each account to its `staff` or `patient` record with `supabase/supabase_auth_roles.sql`. The app rejects accounts with no recognized mapping.
+4. Use `src/sqlite_app.py` for local SQLite workflows or `src/clinic_app.py` for PostgreSQL workflows.
+5. Start the interactive PostgreSQL/Supabase terminal with `python -m src.clinic_terminal`.
+6. Check the configured Supabase connection without opening the menu with `python -m src.clinic_app --check-connection`.
+7. Run SQLite reports with `python src/run_queries.py`.
 
 ## Interactive PostgreSQL terminal
 
@@ -52,7 +75,7 @@ Run this command from the project root:
 python -m src.clinic_terminal
 ```
 
-The menu offers patient search and creation, contact updates, appointment scheduling, visit/payment recording, and appointment reports. Enter `0` to exit. Use fictional demo data. The terminal reads `DATABASE_URL` from `.env` and requires TLS.
+The menu signs in through Supabase Auth and calls `get_user_role()` before showing role-specific options. Data operations use the signed-in Supabase client, so its Auth JWT is checked by Supabase and RLS applies. The payment option records a payment for an existing visit. Enter `0` to exit. Use fictional demo data.
 
 For direct Python prompt use, start:
 
@@ -63,12 +86,14 @@ python -i -c "from src import clinic_app"
 At the `>>>` prompt, for example:
 
 ```python
+from getpass import getpass
+clinic_app.login(input("Email: "), getpass("Password: "))
 clinic_app.check_connection()
 clinic_app.search_patients("Amara")
 clinic_app.appointment_report("2025-01-01", "2025-12-31")
 ```
 
-The PostgreSQL app currently connects as the `postgres` database role, which has `BYPASSRLS`. Keep this trusted terminal/backend server-side and do not expose its connection string to users. Real user-scoped RLS must be accessed and tested through Supabase Auth/JWT-backed requests.
+The terminal requires Supabase Auth accounts mapped to staff or patient rows. The administrator role is assigned through trusted `app_metadata`. `python -m src.clinic_app --check-connection` checks the private PostgreSQL connection only; application data flows go through Supabase Auth and the Data API.
 
 ## Build the database (Supabase SQL Editor)
 
@@ -81,24 +106,13 @@ The matching ordered instructions are also in `database/PostgreSQL/Postgres_orde
 3. `database/PostgreSQL/functions.sql`
 4. `database/PostgreSQL/triggers.sql`
 5. `database/PostgreSQL/views.sql`
-6. `database/PostgreSQL/supabase_security.sql`
+6. `supabase/supabase_security.sql`
 
 Install the data before the triggers so loading the fictional sample rows does not reduce the sample inventory a second time. Use `database/PostgreSQL/postgres_reports.sql` for PostgreSQL reports and `database/PostgreSQL/transaction_demo.sql` on a disposable database for transaction demonstrations.
 
 ## Login accounts
-Create Supabase Auth users for the roles being tested. Set server-managed metadata for each test account. Example patient metadata:
 
-```json
-{"patient_id": 1}
-```
-
-Example doctor metadata:
-
-```json
-{"clinic_role": "doctor"}
-```
-
-Use contrasting accounts, such as a patient and a pharmacist or receptionist, to verify that policies produce different results. Record genuine results in `docs/testing_and_deployment.md`. Do not put passwords, keys, or tokens in project files.
+Create Supabase Auth users for the roles being tested, then map each account to the corresponding clinic staff or patient row with `supabase/supabase_auth_roles.sql`. Staff roles come from the matched `staff.role`. The administrator role uses trusted `app_metadata`. Use contrasting accounts to verify that policies produce different results. Record genuine results in `docs/testing_and_deployment.md`. Do not put passwords, keys, or tokens in project files.
 
 ## Business rules
 1. `patient_id` and `staff_id` uniquely identify patients and staff.

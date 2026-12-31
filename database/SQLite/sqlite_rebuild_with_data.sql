@@ -101,7 +101,7 @@ CREATE TABLE PAYMENT (
  FOREIGN KEY(visit_id) REFERENCES VISIT(visit_id)
 );
 
--- Fictional sample data copied from the supplied SQLite prototype.
+
 INSERT INTO PATIENT (patient_id, first_name, last_name, date_of_birth, phone, email, address) VALUES (1, 'Amara', 'Joseph', '1955-01-01', '+1-268-555-2000', 'patient1@example.test', '1 Fictional Lane, St. John''s');
 INSERT INTO PATIENT (patient_id, first_name, last_name, date_of_birth, phone, email, address) VALUES (2, 'Noah', 'Francis', '1955-05-18', '+1-268-555-2001', 'patient2@example.test', '2 Fictional Lane, St. John''s');
 INSERT INTO PATIENT (patient_id, first_name, last_name, date_of_birth, phone, email, address) VALUES (3, 'Mia', 'James', '1955-10-02', '+1-268-555-2002', 'patient3@example.test', '3 Fictional Lane, St. John''s');

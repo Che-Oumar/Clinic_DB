@@ -1,6 +1,6 @@
 -- PostgreSQL versions of the 18 clinic reporting queries. Views are created by postgres_rebuild.sql.
 
---  BASIC / INTERMEDIATE REPORT QUERIES
+--  BASIC REPORT QUERIES
 
 -- Q1. Patient directory
 SELECT patient_id, first_name, last_name, date_of_birth, phone, email
@@ -92,7 +92,6 @@ GROUP BY m.medicine_id, m.medicine_name, m.category
 ORDER BY units_prescribed DESC, m.medicine_name;
 
 -- 6 ADVANCED REPORT QUERIES
--- At least Q13-Q16 use CTEs or window functions as requested by the guidance.
 
 -- Q13. Rank staff by completed visits using a window function
 WITH staff_visits AS (

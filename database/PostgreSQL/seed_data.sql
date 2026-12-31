@@ -1,4 +1,4 @@
--- Fictional PostgreSQL sample data exported from the supplied SQLite prototype.
+-- sample data
 BEGIN;
 INSERT INTO patient (patient_id, first_name, last_name, date_of_birth, phone, email, address) VALUES (1, 'Amara', 'Joseph', '1955-01-01', '+1-268-555-2000', 'patient1@example.test', '1 Fictional Lane, St. John''s');
 INSERT INTO patient (patient_id, first_name, last_name, date_of_birth, phone, email, address) VALUES (2, 'Noah', 'Francis', '1955-05-18', '+1-268-555-2001', 'patient2@example.test', '2 Fictional Lane, St. John''s');

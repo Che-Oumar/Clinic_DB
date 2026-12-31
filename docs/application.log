@@ -120,3 +120,15 @@ psycopg.OperationalError: failed to resolve host 'db.lvbkaynvggwjhwdzdpal.supaba
 2026-12-30 17:32:38,459 INFO operation_complete name=appointment_report rows=240
 2026-12-30 17:38:01,764 INFO operation_start name=check_connection
 2026-12-30 17:38:02,661 INFO operation_complete name=check_connection completed
+2026-12-30 20:31:39,346 INFO auth_login_succeeded role=receptionist
+2026-12-30 20:31:59,456 INFO operation_start name=create_patient
+2026-12-30 20:31:59,789 ERROR operation_failed name=create_patient error_type=APIError
+Traceback (most recent call last):
+  File "C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\src\clinic_app.py", line 33, in wrapped
+    result = function(*args, **kwargs)
+  File "C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\src\clinic_app.py", line 82, in create_patient
+    }).select("patient_id").execute()
+                            ~~~~~~~^^
+  File "C:\Users\cheou\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\postgrest\_sync\request_builder.py", line 109, in execute
+    raise APIError(dict(json_obj))
+postgrest.exceptions.APIError: {'message': 'invalid input syntax for type date: "2"', 'code': '22007', 'hint': None, 'details': None}

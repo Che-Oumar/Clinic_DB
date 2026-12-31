@@ -1,7 +1,4 @@
-
--- ============================================================
 -- PATIENT: Create, Read, Update, Delete
--- ============================================================
 -- CREATE
 INSERT INTO PATIENT (first_name, last_name, date_of_birth, phone, email, address)
 VALUES ('Ava', 'Rivera', '1990-04-12', '555-0101', 'ava.rivera@example.com', '12 Example Street');
@@ -22,10 +19,8 @@ WHERE patient_id = 1;
 -- DELETE: remove a patient only if no related records prevent it (change the ID)
 DELETE FROM PATIENT WHERE patient_id = 1;
 
--- ============================================================
 -- STAFF: Create, Read, Update, Delete
 -- Valid role values: Doctor, Nurse, Receptionist, Pharmacist
--- ============================================================
 INSERT INTO STAFF (first_name, last_name, role, phone, email)
 VALUES ('Jordan', 'Lee', 'Doctor', '555-0201', 'jordan.lee@example.com');
 

@@ -1,4 +1,4 @@
-"""SQLite prototype workflows for the local Community Health Clinic database."""
+#SQLite prototype for the local Community Health Clinic database
 import logging
 import sqlite3
 from contextlib import contextmanager

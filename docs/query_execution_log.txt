@@ -1,12 +1,12 @@
 COMMUNITY HEALTH CLINIC
 SQL QUERY EXECUTION LOG
-Execution date: 2026-12-30 12:03:26
+Execution date: 2026-12-30 18:13:33
 Database: C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\database\SQLite\clinic.db
 SQL file: C:\Users\cheou\OneDrive\storage\Main\It\Yr3\DB\Clinic_DB\database\SQLite\Clinic_Management_Reports.sql
 __________________________________________________________________________________________
 
 __________________________________________________________________________________________
-STATEMENT 1: ============================================================ / REUSABLE REPORTING VIEWS (4) / ============================================================ / View 1: appointment schedule with patient and staff names
+STATEMENT 1: View 1: appointment schedule with patient and staff names
 __________________________________________________________________________________________
 QUERY RUN:
 CREATE VIEW IF NOT EXISTS vw_appointment_details AS
@@ -62,7 +62,7 @@ FROM MEDICINE;
 Execution successful. Rows affected: -1
 
 __________________________________________________________________________________________
-STATEMENT 5: ============================================================ / 6 BASIC / INTERMEDIATE REPORT QUERIES / ============================================================ / Q1. Patient directory
+STATEMENT 5: 6 BASIC / INTERMEDIATE REPORT QUERIES / Q1. Patient directory
 __________________________________________________________________________________________
 QUERY RUN:
 SELECT patient_id, first_name, last_name, date_of_birth, phone, email
@@ -70,70 +70,71 @@ FROM PATIENT
 ORDER BY last_name, first_name;
 
 OUTPUT:
-patient_id | first_name | last_name | date_of_birth | phone           | email                 
-___________|____________|___________|_______________|_________________|_______________________
-27         | Chloe      | Baptiste  | 1964-10-02    | +1-268-555-2026 | patient27@example.test
-7          | Sofia      | Baptiste  | 1957-04-02    | +1-268-555-2006 | patient7@example.test 
-47         | Sofia      | Baptiste  | 1972-04-03    | +1-268-555-2046 | patient47@example.test
-16         | Benjamin   | Browne    | 1960-08-17    | +1-268-555-2015 | patient16@example.test
-56         | Benjamin   | Browne    | 1975-08-19    | +1-268-555-2055 | patient56@example.test
-36         | David      | Browne    | 1968-02-17    | +1-268-555-2035 | patient36@example.test
-31         | Maya       | Charles   | 1966-04-03    | +1-268-555-2030 | patient31@example.test
-11         | Olivia     | Charles   | 1958-10-02    | +1-268-555-2010 | patient11@example.test
-51         | Olivia     | Charles   | 1973-10-03    | +1-268-555-2050 | patient51@example.test
-30         | Aaron      | Clarke    | 1965-11-17    | +1-268-555-2029 | patient30@example.test
-10         | Mason      | Clarke    | 1958-05-18    | +1-268-555-2009 | patient10@example.test
-50         | Mason      | Clarke    | 1973-05-19    | +1-268-555-2049 | patient50@example.test
-5          | Isabella   | Daniel    | 1956-07-02    | +1-268-555-2004 | patient5@example.test 
-45         | Isabella   | Daniel    | 1971-07-04    | +1-268-555-2044 | patient45@example.test
-25         | Nia        | Daniel    | 1964-01-02    | +1-268-555-2024 | patient25@example.test
-2          | Noah       | Francis   | 1955-05-18    | +1-268-555-2001 | patient2@example.test 
-42         | Noah       | Francis   | 1970-05-19    | +1-268-555-2041 | patient42@example.test
-22         | Samuel     | Francis   | 1962-11-17    | +1-268-555-2021 | patient22@example.test
-14         | James      | George    | 1959-11-17    | +1-268-555-2013 | patient14@example.test
-54         | James      | George    | 1974-11-18    | +1-268-555-2053 | patient54@example.test
-34         | Thomas     | George    | 1967-05-19    | +1-268-555-2033 | patient34@example.test
-26         | Caleb      | Green     | 1964-05-18    | +1-268-555-2025 | patient26@example.test
-6          | Ethan      | Green     | 1956-11-16    | +1-268-555-2005 | patient6@example.test 
-46         | Ethan      | Green     | 1971-11-18    | +1-268-555-2045 | patient46@example.test
-23         | Lily       | James     | 1963-04-03    | +1-268-555-2022 | patient23@example.test
-3          | Mia        | James     | 1955-10-02    | +1-268-555-2002 | patient3@example.test 
-43         | Mia        | James     | 1970-10-03    | +1-268-555-2042 | patient43@example.test
-1          | Amara      | Joseph    | 1955-01-01    | +1-268-555-2000 | patient1@example.test 
-41         | Amara      | Joseph    | 1970-01-02    | +1-268-555-2040 | patient41@example.test
-21         | Zara       | Joseph    | 1962-07-03    | +1-268-555-2020 | patient21@example.test
-20         | Henry      | King      | 1962-02-16    | +1-268-555-2019 | patient20@example.test
-60         | Henry      | King      | 1977-02-17    | +1-268-555-2059 | patient60@example.test
-40         | Sarah      | King      | 1969-08-18    | +1-268-555-2039 | patient40@example.test
-24         | Alexander  | Lewis     | 1963-08-18    | +1-268-555-2023 | patient24@example.test
-4          | Liam       | Lewis     | 1956-02-16    | +1-268-555-2003 | patient4@example.test 
-44         | Liam       | Lewis     | 1971-02-17    | +1-268-555-2043 | patient44@example.test
-9          | Aaliyah    | Martin    | 1958-01-01    | +1-268-555-2008 | patient9@example.test 
-49         | Aaliyah    | Martin    | 1973-01-02    | +1-268-555-2048 | patient49@example.test
-29         | Leah       | Martin    | 1965-07-03    | +1-268-555-2028 | patient29@example.test
-19         | Grace      | Matthew   | 1961-10-02    | +1-268-555-2018 | patient19@example.test
-59         | Grace      | Matthew   | 1976-10-03    | +1-268-555-2058 | patient59@example.test
-39         | Jordan     | Matthew   | 1969-04-03    | +1-268-555-2038 | patient39@example.test
-18         | Daniel     | Peters    | 1961-05-18    | +1-268-555-2017 | patient18@example.test
-58         | Daniel     | Peters    | 1976-05-19    | +1-268-555-2057 | patient58@example.test
-38         | Emily      | Peters    | 1968-11-17    | +1-268-555-2037 | patient38@example.test
-17         | Ella       | Roberts   | 1961-01-01    | +1-268-555-2016 | patient17@example.test
-57         | Ella       | Roberts   | 1976-01-03    | +1-268-555-2056 | patient57@example.test
-37         | Kai        | Roberts   | 1968-07-03    | +1-268-555-2036 | patient37@example.test
-12         | Elijah     | Smith     | 1959-02-16    | +1-268-555-2011 | patient12@example.test
-52         | Elijah     | Smith     | 1974-02-17    | +1-268-555-2051 | patient52@example.test
-32         | Ryan       | Smith     | 1966-08-18    | +1-268-555-2031 | patient32@example.test
-13         | Charlotte  | Taylor    | 1959-07-03    | +1-268-555-2012 | patient13@example.test
-53         | Charlotte  | Taylor    | 1974-07-04    | +1-268-555-2052 | patient53@example.test
-33         | Jade       | Taylor    | 1967-01-02    | +1-268-555-2032 | patient33@example.test
-35         | Aria       | Thomas    | 1967-10-03    | +1-268-555-2034 | patient35@example.test
-15         | Harper     | Thomas    | 1960-04-02    | +1-268-555-2014 | patient15@example.test
-55         | Harper     | Thomas    | 1975-04-04    | +1-268-555-2054 | patient55@example.test
-8          | Lucas      | Williams  | 1957-08-17    | +1-268-555-2007 | patient8@example.test 
-48         | Lucas      | Williams  | 1972-08-18    | +1-268-555-2047 | patient48@example.test
-28         | Nathan     | Williams  | 1965-02-16    | +1-268-555-2027 | patient28@example.test
+patient_id | first_name | last_name | date_of_birth | phone           | email                     
+___________|____________|___________|_______________|_________________|___________________________
+27         | Chloe      | Baptiste  | 1964-10-02    | +1-268-555-2026 | patient27@example.test    
+7          | Sofia      | Baptiste  | 1957-04-02    | +1-268-555-2006 | patient7@example.test     
+47         | Sofia      | Baptiste  | 1972-04-03    | +1-268-555-2046 | patient47@example.test    
+16         | Benjamin   | Browne    | 1960-08-17    | +1-268-555-2015 | patient16@example.test    
+56         | Benjamin   | Browne    | 1975-08-19    | +1-268-555-2055 | patient56@example.test    
+36         | David      | Browne    | 1968-02-17    | +1-268-555-2035 | patient36@example.test    
+31         | Maya       | Charles   | 1966-04-03    | +1-268-555-2030 | patient31@example.test    
+11         | Olivia     | Charles   | 1958-10-02    | +1-268-555-2010 | patient11@example.test    
+51         | Olivia     | Charles   | 1973-10-03    | +1-268-555-2050 | patient51@example.test    
+30         | Aaron      | Clarke    | 1965-11-17    | +1-268-555-2029 | patient30@example.test    
+10         | Mason      | Clarke    | 1958-05-18    | +1-268-555-2009 | patient10@example.test    
+50         | Mason      | Clarke    | 1973-05-19    | +1-268-555-2049 | patient50@example.test    
+5          | Isabella   | Daniel    | 1956-07-02    | +1-268-555-2004 | patient5@example.test     
+45         | Isabella   | Daniel    | 1971-07-04    | +1-268-555-2044 | patient45@example.test    
+25         | Nia        | Daniel    | 1964-01-02    | +1-268-555-2024 | patient25@example.test    
+2          | Noah       | Francis   | 1955-05-18    | +1-268-555-2001 | patient2@example.test     
+42         | Noah       | Francis   | 1970-05-19    | +1-268-555-2041 | patient42@example.test    
+22         | Samuel     | Francis   | 1962-11-17    | +1-268-555-2021 | patient22@example.test    
+14         | James      | George    | 1959-11-17    | +1-268-555-2013 | patient14@example.test    
+54         | James      | George    | 1974-11-18    | +1-268-555-2053 | patient54@example.test    
+34         | Thomas     | George    | 1967-05-19    | +1-268-555-2033 | patient34@example.test    
+26         | Caleb      | Green     | 1964-05-18    | +1-268-555-2025 | patient26@example.test    
+6          | Ethan      | Green     | 1956-11-16    | +1-268-555-2005 | patient6@example.test     
+46         | Ethan      | Green     | 1971-11-18    | +1-268-555-2045 | patient46@example.test    
+23         | Lily       | James     | 1963-04-03    | +1-268-555-2022 | patient23@example.test    
+3          | Mia        | James     | 1955-10-02    | +1-268-555-2002 | patient3@example.test     
+43         | Mia        | James     | 1970-10-03    | +1-268-555-2042 | patient43@example.test    
+1          | Amara      | Joseph    | 1955-01-01    | +1-268-555-2000 | patient1@example.test     
+41         | Amara      | Joseph    | 1970-01-02    | +1-268-555-2040 | patient41@example.test    
+21         | Zara       | Joseph    | 1962-07-03    | +1-268-555-2020 | patient21@example.test    
+20         | Henry      | King      | 1962-02-16    | +1-268-555-2019 | patient20@example.test    
+60         | Henry      | King      | 1977-02-17    | +1-268-555-2059 | patient60@example.test    
+40         | Sarah      | King      | 1969-08-18    | +1-268-555-2039 | patient40@example.test    
+24         | Alexander  | Lewis     | 1963-08-18    | +1-268-555-2023 | patient24@example.test    
+4          | Liam       | Lewis     | 1956-02-16    | +1-268-555-2003 | patient4@example.test     
+44         | Liam       | Lewis     | 1971-02-17    | +1-268-555-2043 | patient44@example.test    
+9          | Aaliyah    | Martin    | 1958-01-01    | +1-268-555-2008 | patient9@example.test     
+49         | Aaliyah    | Martin    | 1973-01-02    | +1-268-555-2048 | patient49@example.test    
+29         | Leah       | Martin    | 1965-07-03    | +1-268-555-2028 | patient29@example.test    
+19         | Grace      | Matthew   | 1961-10-02    | +1-268-555-2018 | patient19@example.test    
+59         | Grace      | Matthew   | 1976-10-03    | +1-268-555-2058 | patient59@example.test    
+39         | Jordan     | Matthew   | 1969-04-03    | +1-268-555-2038 | patient39@example.test    
+61         | Demo       | NoVisit   | 1990-01-01    | +1-268-555-2060 | query.novisit@example.test
+18         | Daniel     | Peters    | 1961-05-18    | +1-268-555-2017 | patient18@example.test    
+58         | Daniel     | Peters    | 1976-05-19    | +1-268-555-2057 | patient58@example.test    
+38         | Emily      | Peters    | 1968-11-17    | +1-268-555-2037 | patient38@example.test    
+17         | Ella       | Roberts   | 1961-01-01    | +1-268-555-2016 | patient17@example.test    
+57         | Ella       | Roberts   | 1976-01-03    | +1-268-555-2056 | patient57@example.test    
+37         | Kai        | Roberts   | 1968-07-03    | +1-268-555-2036 | patient37@example.test    
+12         | Elijah     | Smith     | 1959-02-16    | +1-268-555-2011 | patient12@example.test    
+52         | Elijah     | Smith     | 1974-02-17    | +1-268-555-2051 | patient52@example.test    
+32         | Ryan       | Smith     | 1966-08-18    | +1-268-555-2031 | patient32@example.test    
+13         | Charlotte  | Taylor    | 1959-07-03    | +1-268-555-2012 | patient13@example.test    
+53         | Charlotte  | Taylor    | 1974-07-04    | +1-268-555-2052 | patient53@example.test    
+33         | Jade       | Taylor    | 1967-01-02    | +1-268-555-2032 | patient33@example.test    
+35         | Aria       | Thomas    | 1967-10-03    | +1-268-555-2034 | patient35@example.test    
+15         | Harper     | Thomas    | 1960-04-02    | +1-268-555-2014 | patient15@example.test    
+55         | Harper     | Thomas    | 1975-04-04    | +1-268-555-2054 | patient55@example.test    
+8          | Lucas      | Williams  | 1957-08-17    | +1-268-555-2007 | patient8@example.test     
+48         | Lucas      | Williams  | 1972-08-18    | +1-268-555-2047 | patient48@example.test    
+28         | Nathan     | Williams  | 1965-02-16    | +1-268-555-2027 | patient28@example.test    
 
-Rows returned: 60
+Rows returned: 61
 
 __________________________________________________________________________________________
 STATEMENT 6: Q2. Appointment schedule for a chosen date range
@@ -146,7 +147,11 @@ WHERE appointment_date BETWEEN '2026-01-01' AND '2026-12-31'
 ORDER BY appointment_date, appointment_time;
 
 OUTPUT:
-No rows returned.
+appointment_id | appointment_date | appointment_time | patient_name | staff_name   | reason                                | status   
+_______________|__________________|__________________|______________|______________|_______________________________________|__________
+241            | 2026-06-15       | 10:00            | Demo NoVisit | Avery Joseph | Fictional report coverage appointment | Scheduled
+
+Rows returned: 1
 
 __________________________________________________________________________________________
 STATEMENT 7: Q3. Upcoming appointments that are still scheduled
@@ -196,7 +201,11 @@ WHERE stock_quantity <= 10
 ORDER BY stock_quantity, medicine_name;
 
 OUTPUT:
-No rows returned.
+medicine_id | medicine_name              | category       | stock_quantity | stock_status
+____________|____________________________|________________|________________|_____________
+11          | Fictional Low Stock Sample | Test inventory | 5              | Low stock   
+
+Rows returned: 1
 
 __________________________________________________________________________________________
 STATEMENT 10: Q6. Payments awaiting settlement
@@ -241,7 +250,7 @@ ___________|__________|______________|________|________________|_______________
 Rows returned: 27
 
 __________________________________________________________________________________________
-STATEMENT 11: ============================================================ / 6 JOIN / AGGREGATE REPORT QUERIES / ============================================================ / Q7. Appointment volume and status by staff member
+STATEMENT 11: 6 JOIN / AGGREGATE REPORT QUERIES / Q7. Appointment volume and status by staff member
 __________________________________________________________________________________________
 QUERY RUN:
 SELECT s.staff_id, s.first_name || ' ' || s.last_name AS staff_name,
@@ -256,7 +265,7 @@ ORDER BY appointment_count DESC, staff_name;
 OUTPUT:
 staff_id | staff_name    | role         | appointment_count | completed | no_shows
 _________|_______________|______________|___________________|___________|_________
-1        | Avery Joseph  | Doctor       | 80                | 64        | 16      
+1        | Avery Joseph  | Doctor       | 81                | 64        | 16      
 2        | Morgan Browne | Nurse        | 80                | 63        | 0       
 3        | Taylor Clarke | Receptionist | 80                | 63        | 0       
 5        | Cameron James | Doctor       | 0                 | 0         | 0       
@@ -625,7 +634,11 @@ WHERE NOT EXISTS (
 ORDER BY p.last_name, p.first_name;
 
 OUTPUT:
-No rows returned.
+patient_id | first_name | last_name | phone           | email                     
+___________|____________|___________|_________________|___________________________
+61         | Demo       | NoVisit   | +1-268-555-2060 | query.novisit@example.test
+
+Rows returned: 1
 
 __________________________________________________________________________________________
 STATEMENT 19: Q15. Appointment no-show rate by staff member
@@ -644,7 +657,7 @@ ORDER BY no_show_percent DESC, total_appointments DESC;
 OUTPUT:
 staff_id | staff_name    | total_appointments | no_show_count | no_show_percent
 _________|_______________|____________________|_______________|________________
-1        | Avery Joseph  | 80                 | 16            | 20.0           
+1        | Avery Joseph  | 81                 | 16            | 19.75          
 2        | Morgan Browne | 80                 | 0             | 0.0            
 3        | Taylor Clarke | 80                 | 0             | 0.0            
 4        | Riley Francis | 0                  | 0             | NULL           
@@ -786,8 +799,11 @@ WHERE NOT EXISTS (
 ORDER BY m.medicine_name;
 
 OUTPUT:
-No rows returned.
+medicine_id | medicine_name              | category       | stock_quantity
+____________|____________________________|________________|_______________
+11          | Fictional Low Stock Sample | Test inventory | 5             
+
+Rows returned: 1
 
 __________________________________________________________________________________________
-Execution finished: 2026-12-30 12:03:26
-
+Execution finished: 2026-12-30 18:13:33
